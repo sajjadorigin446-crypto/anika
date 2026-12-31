@@ -1691,34 +1691,22 @@
         if (!audioCtx) {
           const AC = window.AudioContext || window.webkitAudioContext;
           if (!AC) return null;
-          audioCtx = new AC();
+          try {
+            audioCtx = new AC({ latencyHint: "playback" });
+          } catch (e) {
+            audioCtx = new AC();
+          }
         }
         if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
         return audioCtx;
       }
 
-      // Only connect Web Audio Analyser on http/https so local file:// never goes silent
+      // Use native <audio> playback pipeline (skip createMediaElementSource) to prevent Web Audio startup crackle/static
       function setupAudioAnalyser() {
-        if (mediaSrcConnected || !isHttpOrigin) return;
-        try {
-          const ac = ensureAudioCtx();
-          if (!ac) return;
-          const srcNode = ac.createMediaElementSource(bgMusic);
-          gainNode = ac.createGain();
-          gainNode.gain.setValueAtTime(0, ac.currentTime);
-          analyser = ac.createAnalyser();
-          analyser.fftSize = 64;
-          analyser.smoothingTimeConstant = 0.82;
-          srcNode.connect(gainNode);
-          gainNode.connect(analyser);
-          analyser.connect(ac.destination);
-          bgMusic.volume = 1;
-          freqData = new Uint8Array(analyser.frequencyBinCount);
-          mediaSrcConnected = true;
-        } catch (e) {
-          gainNode = null;
-          // Safe fallback to gentle pulse
-        }
+        gainNode = null;
+        analyser = null;
+        freqData = null;
+        mediaSrcConnected = false;
       }
 
       function sampleAudioEnergy(now) {
