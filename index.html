@@ -2,10 +2,29 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>It's Anika &hearts; Cat &amp; Lover</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#160e26" id="themeColorMeta" />
+  <meta name="description" content="It's Anika — Two tiny souls, silently filling my heart with the loudest love." />
+  <meta property="og:title" content="It's Anika ♥ | Two Tiny Souls" />
+  <meta property="og:description" content="Two tiny souls, silently filling my heart with the loudest love." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="./preview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="./preview.png" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='45%25' r='55%25'%3E%3Cstop offset='0%25' stop-color='%233d214f'/%3E%3Cstop offset='100%25' stop-color='%230d0718'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cpath d='M32 49c-9-6-17-12.5-17-21 0-5.4 4.2-9.5 9.3-9.5 3.1 0 5.9 1.6 7.7 4 1.8-2.4 4.6-4 7.7-4 5.1 0 9.3 4.1 9.3 9.5 0 8.5-8 15-17 21z' fill='%23ff9ec9'/%3E%3C/svg%3E" />
+  <title>It's Anika &hearts; | Two Tiny Souls</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Inter:wght@400;500;600&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Dancing+Script:wght@700&family=Inter:wght@400;500;600&display=swap');
+
+    :root {
+      --halo-inner: rgba(255, 186, 222, 0.28);
+      --halo-mid: rgba(170, 202, 255, 0.15);
+      --moon-color: rgba(255, 245, 224, 0.92);
+      --moon-glow-a: rgba(255, 232, 188, 0.65);
+      --moon-glow-b: rgba(255, 198, 224, 0.28);
+      --cloud-top: rgba(255, 225, 242, 0.085);
+      --cloud-bot: rgba(160, 175, 255, 0.02);
+    }
 
     * {
       margin: 0;
@@ -17,6 +36,7 @@
     html, body {
       width: 100%;
       height: 100%;
+      height: 100dvh;
       background-color: #090612;
       color: #f8f5fc;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -28,6 +48,7 @@
       position: relative;
       width: 100%;
       height: 100%;
+      height: 100dvh;
       background:
         radial-gradient(ellipse 68% 58% at 50% 42%, #2c1a3d 0%, #160e26 46%, #07040d 86%),
         #07040d;
@@ -37,19 +58,45 @@
       justify-content: center;
       overflow: hidden;
       perspective: 1100px;
-      transition: background 0.6s ease;
+      transition: background 0.8s ease;
     }
 
     .stage.bg-rose {
+      --halo-inner: rgba(255, 170, 204, 0.32);
+      --halo-mid: rgba(255, 214, 188, 0.16);
+      --moon-color: rgba(255, 232, 228, 0.94);
+      --moon-glow-a: rgba(255, 190, 210, 0.68);
+      --moon-glow-b: rgba(255, 218, 185, 0.3);
+      --cloud-top: rgba(255, 196, 218, 0.1);
+      --cloud-bot: rgba(255, 185, 205, 0.02);
       background:
-        radial-gradient(ellipse 70% 60% at 50% 40%, #44203b 0%, #200f23 48%, #0a050d 86%),
+        radial-gradient(ellipse 70% 60% at 50% 40%, #46203d 0%, #220f24 48%, #0a050d 86%),
         #0a050d;
     }
 
     .stage.bg-midnight {
+      --halo-inner: rgba(164, 204, 255, 0.24);
+      --halo-mid: rgba(120, 152, 255, 0.14);
+      --moon-color: rgba(232, 242, 255, 0.94);
+      --moon-glow-a: rgba(186, 216, 255, 0.66);
+      --moon-glow-b: rgba(132, 168, 255, 0.28);
+      --cloud-top: rgba(185, 212, 255, 0.075);
+      --cloud-bot: rgba(110, 140, 220, 0.02);
       background:
-        radial-gradient(ellipse 62% 52% at 50% 44%, #14172b 0%, #070812 58%, #000000 100%),
+        radial-gradient(ellipse 62% 52% at 50% 44%, #141a32 0%, #070914 58%, #000000 100%),
         #000000;
+    }
+
+    /* Subtle 35mm film grain to eliminate gradient banding */
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 55;
+      pointer-events: none;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 180px 180px;
     }
 
     #fxCanvas {
@@ -63,7 +110,70 @@
       touch-action: none;
     }
 
-    /* -------- Entrance Curtain (guarantees 100% unblocked music autoplay!) -------- */
+    /* Zen Mode transitions */
+    .stage .music-pill,
+    .stage .controls,
+    .stage .export-popover {
+      transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.45s ease;
+    }
+
+    .stage.zen-mode .music-pill {
+      opacity: 0;
+      transform: translateX(-50%) translateY(-18px);
+      pointer-events: none;
+    }
+
+    .stage.zen-mode .controls {
+      opacity: 0;
+      transform: translateX(-50%) translateY(20px);
+      pointer-events: none;
+    }
+
+    .stage.zen-mode .export-popover {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .zen-toggle-btn {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 22;
+      width: 32px;
+      height: 32px;
+      appearance: none;
+      border: 1px solid rgba(255, 212, 236, 0.24);
+      background: rgba(18, 12, 28, 0.65);
+      color: rgba(255, 240, 248, 0.85);
+      border-radius: 50%;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.72;
+      transition: opacity 0.25s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .zen-toggle-btn:hover {
+      opacity: 1;
+      background: rgba(255, 178, 218, 0.24);
+      border-color: rgba(255, 212, 236, 0.56);
+    }
+
+    .zen-toggle-btn svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* -------- Masterclass Entrance Curtain -------- */
     .curtain {
       position: fixed;
       inset: 0;
@@ -73,12 +183,15 @@
       align-items: center;
       justify-content: center;
       background:
-        radial-gradient(circle at 50% 46%, rgba(48, 28, 68, 0.94) 0%, rgba(10, 7, 18, 0.98) 68%);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      transition: opacity 0.85s ease, visibility 0.85s ease;
+        radial-gradient(circle at 22% 28%, rgba(168, 92, 168, 0.24) 0%, transparent 48%),
+        radial-gradient(circle at 78% 74%, rgba(92, 134, 212, 0.2) 0%, transparent 50%),
+        radial-gradient(circle at 50% 46%, rgba(44, 24, 66, 0.96) 0%, rgba(7, 4, 14, 0.99) 72%);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.95s ease;
       padding: 24px;
       text-align: center;
+      overflow: hidden;
     }
 
     .curtain.hidden {
@@ -87,74 +200,180 @@
       pointer-events: none;
     }
 
-    .curtain-card {
-      max-width: 380px;
+    #curtainCanvas {
+      position: absolute;
+      inset: 0;
       width: 100%;
-      padding: 36px 28px;
-      border-radius: 28px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 206, 232, 0.22);
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-      transform: translateY(0);
-      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
     }
 
-    .curtain.hidden .curtain-card {
-      transform: translateY(-20px) scale(0.96);
+    .curtain-card-wrap {
+      position: relative;
+      z-index: 2;
+      max-width: 400px;
+      width: 100%;
+      animation: cardFloat 5.5s ease-in-out infinite;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease, filter 0.7s ease;
+    }
+
+    .curtain.hidden .curtain-card-wrap {
+      transform: translateY(-16px) scale(1.06);
+      opacity: 0;
+      filter: blur(6px);
+    }
+
+    .curtain-card-wrap::before {
+      content: "";
+      position: absolute;
+      inset: -16px;
+      border-radius: 38px;
+      background: radial-gradient(
+        circle at 50% 50%,
+        rgba(255, 166, 216, 0.26) 0%,
+        rgba(156, 198, 255, 0.15) 45%,
+        transparent 74%
+      );
+      filter: blur(22px);
+      z-index: -1;
+      animation: auraPulse 4.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes cardFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    @keyframes auraPulse {
+      0%, 100% { opacity: 0.72; transform: scale(0.96); }
+      50% { opacity: 1; transform: scale(1.05); }
+    }
+
+    .curtain-card {
+      position: relative;
+      width: 100%;
+      padding: 40px 30px 32px;
+      border-radius: 30px;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.07) 0%, rgba(24, 14, 38, 0.56) 100%);
+      border: 1px solid rgba(255, 210, 236, 0.3);
+      box-shadow:
+        0 28px 80px rgba(0, 0, 0, 0.72),
+        0 0 40px rgba(255, 150, 205, 0.09),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .curtain-emblem {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: #ffb8dc;
+      margin-bottom: 12px;
+      filter: drop-shadow(0 0 12px rgba(255, 155, 208, 0.72));
+      animation: emblemPulse 2.8s ease-in-out infinite;
+    }
+
+    .curtain-emblem svg {
+      width: 24px;
+      height: 24px;
+      fill: currentColor;
+    }
+
+    @keyframes emblemPulse {
+      0%, 100% { transform: scale(1); opacity: 0.88; }
+      50% { transform: scale(1.1); opacity: 1; }
     }
 
     .curtain-eyebrow {
-      font-size: 0.72rem;
-      letter-spacing: 0.28em;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 0.86rem;
+      font-weight: 600;
+      letter-spacing: 0.32em;
       text-transform: uppercase;
-      color: rgba(255, 214, 236, 0.78);
+      color: rgba(255, 218, 238, 0.86);
       margin-bottom: 10px;
     }
 
     .curtain-title {
       font-family: 'Dancing Script', Georgia, cursive;
-      font-size: clamp(2.8rem, 8vw, 3.8rem);
+      font-size: clamp(3rem, 9vw, 4.15rem);
       font-weight: 700;
-      background: linear-gradient(110deg, #fff0f7 0%, #ffb7d8 48%, #cde4ff 100%);
+      background: linear-gradient(110deg, #fff4f9 0%, #ffb7d8 36%, #ffffff 56%, #cde4ff 80%, #fff4f9 100%);
+      background-size: 220% auto;
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      filter: drop-shadow(0 0 18px rgba(255, 160, 210, 0.55));
-      line-height: 1.1;
-      margin-bottom: 10px;
+      filter: drop-shadow(0 0 22px rgba(255, 160, 210, 0.62));
+      line-height: 1.08;
+      margin-bottom: 12px;
+      animation: shimmerSweep 6s linear infinite;
     }
 
     .curtain-sub {
-      font-size: 0.86rem;
-      color: rgba(240, 232, 248, 0.72);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.12rem;
+      font-style: italic;
+      font-weight: 500;
+      color: rgba(244, 234, 252, 0.85);
       line-height: 1.5;
-      margin-bottom: 24px;
+      margin-bottom: 28px;
+      letter-spacing: 0.02em;
     }
 
     .open-btn {
+      position: relative;
+      overflow: hidden;
       appearance: none;
-      border: 1px solid rgba(255, 206, 232, 0.55);
-      background: linear-gradient(135deg, rgba(255, 152, 202, 0.35), rgba(164, 198, 255, 0.26));
+      border: 1px solid rgba(255, 212, 236, 0.62);
+      background: linear-gradient(135deg, rgba(255, 146, 200, 0.42), rgba(154, 194, 255, 0.3));
       color: #ffffff;
-      font-family: inherit;
+      font-family: 'Inter', sans-serif;
       font-size: 0.94rem;
       font-weight: 600;
-      letter-spacing: 0.06em;
-      padding: 13px 34px;
+      letter-spacing: 0.09em;
+      padding: 14px 40px;
       border-radius: 999px;
       cursor: pointer;
-      box-shadow: 0 8px 30px rgba(255, 140, 198, 0.35);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      box-shadow: 0 10px 32px rgba(255, 138, 196, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+    }
+
+    .open-btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.42) 50%, transparent 100%);
+      transform: skewX(-22deg);
+      animation: btnShimmer 3.6s ease-in-out infinite;
+    }
+
+    @keyframes btnShimmer {
+      0%, 55% { left: -120%; }
+      100% { left: 165%; }
     }
 
     .open-btn:hover {
-      transform: translateY(-2px) scale(1.03);
-      box-shadow: 0 12px 36px rgba(255, 145, 205, 0.5);
-      background: linear-gradient(135deg, rgba(255, 164, 210, 0.48), rgba(176, 208, 255, 0.36));
+      transform: translateY(-2px) scale(1.035);
+      box-shadow: 0 14px 40px rgba(255, 145, 205, 0.56);
+      background: linear-gradient(135deg, rgba(255, 160, 208, 0.54), rgba(170, 206, 255, 0.4));
     }
 
     .open-btn:active {
-      transform: scale(0.97);
+      transform: scale(0.965);
+    }
+
+    .curtain-hint {
+      margin-top: 16px;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      color: rgba(235, 224, 246, 0.54);
     }
 
     /* -------- True-Black Protected Portrait with 3D Parallax -------- */
@@ -163,17 +382,17 @@
       z-index: 1;
       width: min(92vw, 720px);
       aspect-ratio: 4 / 3;
-      max-height: calc(100vh - 225px);
+      max-height: calc(100dvh - 225px);
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-top: -28px;
+      margin-top: -24px;
       pointer-events: none;
       transform-style: preserve-3d;
-      will-change: transform;
+      will-change: transform, opacity;
       opacity: 0;
-      transform: scale(0.94);
-      transition: opacity 0.9s ease;
+      transform: scale(0.92);
+      transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
     }
 
     .portrait-wrap.visible {
@@ -186,21 +405,16 @@
       border-radius: 50%;
       background: radial-gradient(
         circle at 50% 48%,
-        rgba(255, 186, 222, 0.26) 0%,
-        rgba(170, 202, 255, 0.14) 48%,
+        var(--halo-inner) 0%,
+        var(--halo-mid) 48%,
         rgba(0, 0, 0, 0) 76%
       );
       pointer-events: none;
       transform: translateZ(-24px);
-      animation: haloPulse 4.6s ease-in-out infinite;
+      transition: background 0.8s ease;
+      will-change: transform, opacity;
     }
 
-    @keyframes haloPulse {
-      0%, 100% { transform: translateZ(-24px) scale(1); opacity: 0.85; }
-      50% { transform: translateZ(-24px) scale(1.06); opacity: 1; }
-    }
-
-    /* Soft feathered radial mask eliminates black box edges while KEEPING the black cat truly jet-black! */
     .portrait-frame {
       position: relative;
       width: 100%;
@@ -208,7 +422,8 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      
+      -webkit-mask-image: radial-gradient(ellipse 68% 66% at 50% 50%, #000 60%, rgba(0, 0, 0, 0.7) 80%, transparent 100%);
+      mask-image: radial-gradient(ellipse 68% 66% at 50% 50%, #000 60%, rgba(0, 0, 0, 0.7) 80%, transparent 100%);
       transition: opacity 0.45s ease;
     }
 
@@ -225,17 +440,17 @@
       border-radius: 18px;
     }
 
-    /* -------- Name & Typewriter Dedication -------- */
+    /* -------- Name & Rotating Poetic Dedication -------- */
     .name-overlay {
       position: relative;
-      z-index: 4;
+      z-index: 6;
       pointer-events: none;
       text-align: center;
       margin-top: 6px;
       padding: 0 16px;
       opacity: 0;
-      transform: translateY(10px);
-      transition: opacity 0.9s ease, transform 0.9s ease;
+      transform: translateY(14px);
+      transition: opacity 0.95s ease 0.42s, transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.42s;
     }
 
     .name-overlay.visible {
@@ -282,12 +497,21 @@
     }
 
     .dedication {
-      margin-top: 3px;
-      min-height: 1.25em;
-      font-size: clamp(0.76rem, 2vw, 0.92rem);
-      letter-spacing: 0.04em;
-      color: rgba(255, 236, 246, 0.84);
+      margin-top: 4px;
+      min-height: 1.35em;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      letter-spacing: 0.03em;
+      color: rgba(255, 236, 246, 0.92);
       text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+      pointer-events: auto;
+      cursor: pointer;
+      transition: opacity 0.4s ease;
+    }
+
+    .dedication.fading {
+      opacity: 0;
     }
 
     .cursor-blink {
@@ -308,7 +532,7 @@
       to { opacity: 0; }
     }
 
-    /* -------- Spinning Vinyl Music Pill -------- */
+    /* -------- Spinning Vinyl Music Pill + Mini Equalizer -------- */
     .music-pill {
       position: fixed;
       top: 14px;
@@ -320,14 +544,14 @@
       gap: 9px;
       padding: 6px 12px 6px 7px;
       border-radius: 999px;
-      background: rgba(18, 12, 28, 0.8);
-      border: 1px solid rgba(255, 212, 236, 0.22);
+      background: rgba(18, 12, 28, 0.82);
+      border: 1px solid rgba(255, 212, 236, 0.24);
       color: #fff2f8;
       font-size: 0.74rem;
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       box-shadow: 0 8px 26px rgba(0, 0, 0, 0.55);
-      max-width: calc(100vw - 20px);
+      max-width: calc(100vw - 104px);
     }
 
     .vinyl-btn {
@@ -354,6 +578,45 @@
       to { transform: rotate(360deg); }
     }
 
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+      width: 12px;
+      flex-shrink: 0;
+    }
+
+    .eq-bars span {
+      display: block;
+      width: 2.5px;
+      height: 4px;
+      border-radius: 99px;
+      background: linear-gradient(180deg, #ffd4ea, #9cc6ff);
+      opacity: 0.45;
+      transition: opacity 0.25s ease;
+    }
+
+    .music-pill.playing .eq-bars span {
+      opacity: 1;
+      animation: eqDance 0.9s ease-in-out infinite;
+    }
+
+    .music-pill.playing .eq-bars span:nth-child(2) {
+      animation-delay: 0.2s;
+      animation-duration: 0.72s;
+    }
+
+    .music-pill.playing .eq-bars span:nth-child(3) {
+      animation-delay: 0.35s;
+      animation-duration: 1.05s;
+    }
+
+    @keyframes eqDance {
+      0%, 100% { height: 3px; }
+      50% { height: 12px; }
+    }
+
     .music-label {
       white-space: nowrap;
       font-weight: 500;
@@ -364,7 +627,7 @@
     .vol-slider {
       -webkit-appearance: none;
       appearance: none;
-      width: 56px;
+      width: 54px;
       height: 4px;
       border-radius: 99px;
       background: rgba(255, 255, 255, 0.25);
@@ -392,7 +655,7 @@
       cursor: pointer;
     }
 
-    /* -------- Bottom Controls Toolbar -------- */
+    /* -------- Bottom Controls Toolbar + Export Popover -------- */
     .controls {
       position: fixed;
       bottom: 14px;
@@ -401,15 +664,15 @@
       z-index: 15;
       display: flex;
       align-items: center;
-      gap: 6px;
-      padding: 6px 10px;
-      background: rgba(16, 12, 26, 0.85);
+      gap: 5px;
+      padding: 6px 9px;
+      background: rgba(16, 12, 26, 0.86);
       border: 1px solid rgba(255, 220, 240, 0.18);
       border-radius: 999px;
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       box-shadow: 0 10px 34px rgba(0, 0, 0, 0.65);
-      max-width: calc(100vw - 16px);
+      max-width: calc(100vw - 12px);
       overflow-x: auto;
       scrollbar-width: none;
     }
@@ -424,9 +687,9 @@
       background: rgba(255, 255, 255, 0.08);
       color: #f8f5fc;
       font-family: inherit;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 500;
-      padding: 6px 12px;
+      padding: 6px 11px;
       border-radius: 999px;
       cursor: pointer;
       white-space: nowrap;
@@ -451,6 +714,56 @@
       color: #fff4fa;
     }
 
+    .lbl-short { display: none; }
+
+    .export-popover {
+      position: fixed;
+      bottom: 62px;
+      left: 50%;
+      transform: translateX(-50%) translateY(8px);
+      z-index: 20;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px;
+      border-radius: 999px;
+      background: rgba(22, 14, 34, 0.94);
+      border: 1px solid rgba(255, 206, 232, 0.34);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .export-popover.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .export-opt {
+      appearance: none;
+      border: 1px solid rgba(255, 206, 232, 0.25);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff2f8;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .export-opt:hover {
+      background: rgba(255, 178, 218, 0.28);
+      border-color: rgba(255, 206, 232, 0.65);
+    }
+
     .toast {
       position: fixed;
       top: 58px;
@@ -466,7 +779,7 @@
       font-weight: 500;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.25s ease, transform 0.25s ease;
+      transition: opacity 0.3s ease, transform 0.3s ease;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
       white-space: nowrap;
     }
@@ -476,36 +789,26 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    @media (max-width: 600px) {
-      .portrait-wrap {
-        width: 96vw;
-        max-height: calc(100vh - 205px);
-        margin-top: -18px;
-      }
-      .vol-slider {
-        width: 44px;
-      }
-      .ctrl-btn {
-        font-size: 0.7rem;
-        padding: 5px 10px;
-      }
-    }
-
-    /* -------- Glowing Crescent Moon & Drifting Clouds -------- */
+    /* -------- Clickable Glowing Crescent Moon & Drifting Clouds -------- */
     .moon {
       position: absolute;
-      top: clamp(46px, 8vh, 88px);
+      top: clamp(54px, 9vh, 92px);
       right: clamp(22px, 9vw, 118px);
-      width: clamp(56px, 8vw, 92px);
-      height: clamp(56px, 8vw, 92px);
+      width: clamp(54px, 8vw, 90px);
+      height: clamp(54px, 8vw, 90px);
       border-radius: 50%;
-      box-shadow: -15px 9px 0 0 rgba(255, 245, 224, 0.92);
-      filter: drop-shadow(0 0 22px rgba(255, 232, 188, 0.65)) drop-shadow(0 0 46px rgba(255, 198, 224, 0.28));
-      z-index: 0;
-      pointer-events: none;
-      opacity: 0.9;
+      box-shadow: -15px 9px 0 0 var(--moon-color);
+      filter: drop-shadow(0 0 22px var(--moon-glow-a)) drop-shadow(0 0 46px var(--moon-glow-b));
+      z-index: 6;
+      cursor: pointer;
+      opacity: 0.92;
       transform: rotate(-16deg);
       animation: moonFloat 7s ease-in-out infinite;
+      transition: filter 0.35s ease, box-shadow 0.8s ease;
+    }
+
+    .moon:hover {
+      filter: drop-shadow(0 0 30px var(--moon-glow-a)) drop-shadow(0 0 60px var(--moon-glow-b));
     }
 
     @keyframes moonFloat {
@@ -516,10 +819,11 @@
     .cloud {
       position: absolute;
       border-radius: 999px;
-      background: linear-gradient(180deg, rgba(255, 225, 242, 0.08) 0%, rgba(160, 175, 255, 0.02) 100%);
+      background: linear-gradient(180deg, var(--cloud-top) 0%, var(--cloud-bot) 100%);
       filter: blur(18px);
       pointer-events: none;
       z-index: 0;
+      transition: background 0.8s ease;
     }
 
     .cloud-1 {
@@ -548,8 +852,8 @@
       100% { transform: translateX(-118vw); }
     }
 
-    /* -------- Special Dedication Note Modal -------- */
-    .note-backdrop {
+    /* -------- Shared Modal Backdrop -------- */
+    .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 60;
@@ -557,38 +861,39 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
-      background: rgba(8, 5, 16, 0.72);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: rgba(8, 5, 16, 0.76);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       opacity: 0;
       visibility: hidden;
       transition: opacity 0.35s ease, visibility 0.35s ease;
     }
 
-    .note-backdrop.open {
+    .modal-backdrop.open {
       opacity: 1;
       visibility: visible;
     }
 
+    /* -------- Special Dedication Note Modal -------- */
     .note-card {
       position: relative;
       max-width: 410px;
       width: 100%;
-      padding: 32px 26px 26px;
+      padding: 34px 26px 26px;
       border-radius: 26px;
-      background: linear-gradient(155deg, rgba(44, 26, 62, 0.94), rgba(18, 12, 30, 0.96));
-      border: 1px solid rgba(255, 200, 228, 0.32);
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      background: linear-gradient(155deg, rgba(44, 26, 62, 0.94), rgba(18, 12, 30, 0.97));
+      border: 1px solid rgba(255, 200, 228, 0.34);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.72), 0 0 36px rgba(255, 155, 210, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.16);
       text-align: center;
       transform: translateY(16px) scale(0.95);
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .note-backdrop.open .note-card {
+    .modal-backdrop.open .note-card {
       transform: translateY(0) scale(1);
     }
 
-    .note-close {
+    .modal-close {
       position: absolute;
       top: 12px;
       right: 14px;
@@ -607,7 +912,7 @@
       transition: background 0.18s ease;
     }
 
-    .note-close:hover {
+    .modal-close:hover {
       background: rgba(255, 172, 212, 0.28);
     }
 
@@ -616,49 +921,310 @@
       font-size: 2.3rem;
       color: #ffd6ea;
       text-shadow: 0 0 18px rgba(255, 155, 205, 0.55);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
+    }
+
+    .note-divider {
+      width: 56px;
+      height: 1px;
+      margin: 0 auto 14px;
+      background: linear-gradient(90deg, transparent, rgba(255, 198, 228, 0.72), transparent);
     }
 
     .note-body {
-      font-size: 0.9rem;
-      line-height: 1.7;
-      color: rgba(248, 240, 252, 0.9);
-      margin-bottom: 18px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.2rem;
+      line-height: 1.65;
+      color: rgba(248, 240, 252, 0.94);
+      margin-bottom: 16px;
     }
 
     .note-sign {
       font-family: 'Dancing Script', Georgia, cursive;
       font-size: 1.35rem;
       color: #cfe4ff;
+      margin-bottom: 16px;
     }
 
+    .note-copy-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 202, 230, 0.34);
+      background: rgba(255, 255, 255, 0.06);
+      color: rgba(255, 236, 246, 0.9);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .note-copy-btn:hover {
+      background: rgba(255, 178, 218, 0.2);
+      border-color: rgba(255, 202, 230, 0.62);
+    }
+
+    /* -------- Flippable Polaroid Memory Scrapbook Modal (Real Cropped Photos) -------- */
+    .mem-panel {
+      position: relative;
+      max-width: 780px;
+      width: 100%;
+      padding: 32px 22px 28px;
+      border-radius: 28px;
+      background: linear-gradient(155deg, rgba(36, 22, 52, 0.95), rgba(14, 9, 24, 0.98));
+      border: 1px solid rgba(255, 202, 230, 0.28);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.76);
+      text-align: center;
+      max-height: calc(100dvh - 36px);
+      overflow-y: auto;
+    }
+
+    .mem-heading {
+      font-family: 'Dancing Script', Georgia, cursive;
+      font-size: 2.3rem;
+      color: #ffd6ea;
+      margin-bottom: 4px;
+    }
+
+    .mem-sub {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: rgba(238, 226, 248, 0.78);
+      margin-bottom: 22px;
+    }
+
+    .polaroid-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      perspective: 1000px;
+    }
+
+    .polaroid-card {
+      position: relative;
+      height: 270px;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease;
+    }
+
+    .polaroid-card:nth-child(1) { transform: rotate(-2deg); }
+    .polaroid-card:nth-child(2) { transform: rotate(1.5deg); }
+    .polaroid-card:nth-child(3) { transform: rotate(-1.5deg); }
+
+    .polaroid-card:hover:not(.flipped) {
+      transform: translateY(-6px) scale(1.02) rotate(0deg);
+    }
+
+    .polaroid-card.flipped {
+      transform: rotateY(180deg) rotate(0deg);
+    }
+
+    .polaroid-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      will-change: transform;
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .polaroid-front {
+      background: #f9f3f6;
+      padding: 10px 10px 14px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+      color: #2b1d34;
+    }
+
+    .polaroid-art {
+      flex: 1;
+      border-radius: 6px;
+      background-color: #160e26;
+      background-size: cover;
+      background-position: center;
+      margin-bottom: 10px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .polaroid-cap {
+      font-family: 'Dancing Script', Georgia, cursive;
+      font-size: 1.35rem;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .polaroid-tap {
+      font-size: 0.65rem;
+      color: #7e6b88;
+      margin-top: 3px;
+      letter-spacing: 0.04em;
+    }
+
+    .polaroid-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(160deg, #2d1b42, #170e26);
+      border: 1px solid rgba(255, 200, 228, 0.36);
+      padding: 18px 14px;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: #fff2f8;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+    }
+
+    .polaroid-back-title {
+      font-family: 'Dancing Script', Georgia, cursive;
+      font-size: 1.55rem;
+      color: #ffc8e2;
+      margin-bottom: 8px;
+    }
+
+    .polaroid-back p {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.06rem;
+      line-height: 1.5;
+      color: rgba(248, 238, 252, 0.92);
+    }
+
+    .polaroid-back-hint {
+      margin-top: 14px;
+      font-size: 0.62rem;
+      letter-spacing: 0.08em;
+      color: rgba(255, 214, 236, 0.52);
+    }
+
+    @media (max-width: 680px) {
+      .polaroid-grid {
+        grid-template-columns: 1fr;
+        max-width: 248px;
+        margin: 0 auto;
+      }
+      .polaroid-card {
+        height: 240px;
+      }
+      .polaroid-card:not(.flipped) {
+        transform: rotate(0deg);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .portrait-wrap {
+        width: 96vw;
+        max-height: calc(100dvh - 205px);
+        margin-top: -16px;
+      }
+      .vol-slider {
+        width: 38px;
+      }
+      .controls {
+        gap: 3px;
+        padding: 4px 6px;
+      }
+      .ctrl-btn {
+        font-size: 0.64rem;
+        padding: 5px 8px;
+      }
+      .lbl-full { display: none; }
+      .lbl-short { display: inline; }
+    }
+
+    @media (max-width: 400px) {
+      .controls {
+        gap: 2px;
+        padding: 4px 5px;
+      }
+      .ctrl-btn {
+        font-size: 0.61rem;
+        padding: 5px 6px;
+      }
+      .music-label {
+        font-size: 0.68rem;
+      }
+    }
+
+    @media (max-height: 540px) {
+      .portrait-wrap {
+        max-height: calc(100dvh - 150px);
+        margin-top: 8px;
+      }
+      .anika-title {
+        font-size: 2rem;
+      }
+      .dedication {
+        font-size: 0.92rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .curtain-card-wrap,
+      .curtain-card-wrap::before,
+      .curtain-emblem,
+      .curtain-title,
+      .open-btn::after,
+      .anika-title,
+      .moon,
+      .cloud-1,
+      .cloud-2,
+      .vinyl-btn.spinning,
+      .music-pill.playing .eq-bars span {
+        animation: none !important;
+      }
+    }
   </style>
 </head>
 <body>
   <!--
     GitHub Music Setup:
     Upload your audio file named "music.mp3" to the exact same GitHub folder as index.html.
-    Clicking "Open ♡" smoothly fades the music in with zero browser autoplay blocks!
+    If music.mp3 isn't uploaded yet, a gentle synthesized music-box melody plays automatically!
   -->
   <audio id="bgMusic" loop preload="auto"></audio>
 
-  <!-- Entrance Curtain -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Masterclass Entrance Curtain -->
   <div id="curtain" class="curtain">
-    <div class="curtain-card">
-      <div class="curtain-eyebrow">&bull; Hello, world &bull;</div>
-      <div class="-title">It’s Anika</div>
-      <p class="curtain-sub">With My kitty &amp; my sweetest little paradise</p>
-      <button id="openBtn" class="open-btn" type="button">Open &hearts;</button>
+    <canvas id="curtainCanvas" aria-hidden="true"></canvas>
+    <div class="curtain-card-wrap">
+      <div class="curtain-card">
+        <div class="curtain-emblem" aria-hidden="true">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 13.5c-2.3 0-4.2 1.6-4.2 3.5 0 1.3 1.1 2.2 2.4 2.2.8 0 1.3-.3 1.8-.3s1 .3 1.8.3c1.3 0 2.4-.9 2.4-2.2 0-1.9-1.9-3.5-4.2-3.5zM6.8 11.4c1 0 1.8-1 1.8-2.2S7.8 7 6.8 7 5 8 5 9.2s.8 2.2 1.8 2.2zm10.4 0c1 0 1.8-1 1.8-2.2S18.2 7 17.2 7s-1.8 1-1.8 2.2.8 2.2 1.8 2.2zm-7-2.6c1 0 1.8-1.1 1.8-2.4S11.2 4 10.2 4 8.4 5.1 8.4 6.4s.8 2.4 1.8 2.4zm3.6 0c1 0 1.8-1.1 1.8-2.4S14.8 4 13.8 4 12 5.1 12 6.4s.8 2.4 1.8 2.4z"/>
+          </svg>
+        </div>
+        <div id="curtainEyebrow" class="curtain-eyebrow">&bull; Hello, world &bull;</div>
+        <div class="curtain-title">It’s Anika</div>
+        <p class="curtain-sub">With my kitties &amp; my sweetest little paradise</p>
+        <button id="openBtn" class="open-btn" type="button">Open &hearts;</button>
+        <div class="curtain-hint">Sound on for the best experience &sung;</div>
+      </div>
     </div>
   </div>
 
   <div id="stage" class="stage">
-    <div class="moon" aria-hidden="true"></div>
+    <!-- Dedicated subtle Zen Mode toggle button (zero double-tap conflict!) -->
+    <button id="zenToggleBtn" class="zen-toggle-btn" type="button" aria-label="Toggle fullscreen Zen mode" title="Zen mode (H)">
+      <svg id="zenIcon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/>
+        <circle cx="12" cy="12" r="3"/>
+      </svg>
+    </button>
+
+    <div id="moonEl" class="moon" role="button" tabindex="0" aria-label="Make a wish on the moon" title="Tap the moon for a wish"></div>
     <div class="cloud cloud-1" aria-hidden="true"></div>
     <div class="cloud cloud-2" aria-hidden="true"></div>
+
     <!-- Spinning Vinyl Music Pill -->
-    <div class="music-pill" aria-label="Music Player">
+    <div id="musicPill" class="music-pill" aria-label="Music Player">
       <button id="vinylBtn" class="vinyl-btn" type="button" title="Play / Pause music" aria-label="Play or Pause music"></button>
+      <div class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></div>
       <span id="musicLabel" class="music-label">Music Ready</span>
       <input id="volSlider" class="vol-slider" type="range" min="0" max="1" step="0.05" value="0.65" title="Volume" aria-label="Volume" />
     </div>
@@ -666,7 +1232,7 @@
     <div id="toast" class="toast"></div>
 
     <div id="portraitWrap" class="portrait-wrap">
-      <div class="portrait-halo"></div>
+      <div id="portraitHalo" class="portrait-halo"></div>
       <div id="portraitFrame" class="portrait-frame">
         <img
           id="portraitImg"
@@ -678,50 +1244,123 @@
 
     <div id="nameOverlay" class="name-overlay">
       <div class="anika-title">Anika<span class="heart-accent">&hearts;</span></div>
-      <div class="dedication"><span id="typedText"></span><span id="typeCursor" class="cursor-blink"></span></div>
+      <div id="dedicationEl" class="dedication" title="Tap for next quote"><span id="typedText"></span><span id="typeCursor" class="cursor-blink"></span></div>
     </div>
 
     <canvas id="fxCanvas"></canvas>
 
+    <!-- Dual-format PNG export popover -->
+    <div id="exportPopover" class="export-popover" role="menu" aria-label="Choose PNG format">
+      <button id="exportDeskBtn" class="export-opt" type="button" role="menuitem">Desktop 4:3</button>
+      <button id="exportStoryBtn" class="export-opt" type="button" role="menuitem">Story 9:16</button>
+    </div>
+
     <div class="controls" role="toolbar" aria-label="Controls">
-      <button id="modeBtn" class="ctrl-btn active" type="button">View: Crystal HD</button>
-      <button id="bgBtn" class="ctrl-btn" type="button">Theme: Twilight</button>
-      <button id="replayBtn" class="ctrl-btn" type="button">&#8635; Replay</button>
-      <button id="noteBtn" class="ctrl-btn active" type="button">&#9825; Note</button>
-      <button id="saveBtn" class="ctrl-btn" type="button">&#8595; Save PNG</button>
+      <button id="modeBtn" class="ctrl-btn active" type="button"><span class="lbl-full">View: Crystal HD</span><span class="lbl-short">HD</span></button>
+      <button id="bgBtn" class="ctrl-btn" type="button"><span class="lbl-full">Theme: Twilight</span><span class="lbl-short">Twilight</span></button>
+      <button id="memBtn" class="ctrl-btn" type="button"><span class="lbl-full">Memories</span><span class="lbl-short">Cards</span></button>
+      <button id="replayBtn" class="ctrl-btn" type="button" title="Replay animation">&#8635;<span class="lbl-full"> Replay</span></button>
+      <button id="noteBtn" class="ctrl-btn active" type="button">&#9825;<span class="lbl-full"> Note</span></button>
+      <button id="saveBtn" class="ctrl-btn" type="button">&#8595;<span class="lbl-full"> Save PNG</span><span class="lbl-short"> PNG</span></button>
     </div>
   </div>
 
-  <div id="noteBackdrop" class="note-backdrop" role="dialog" aria-modal="true" aria-labelledby="noteHeading">
+  <!-- Note Modal -->
+  <div id="noteBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="noteHeading">
     <div class="note-card">
-      <button id="noteClose" class="note-close" type="button" aria-label="Close note">&times;</button>
+      <button id="noteClose" class="modal-close" type="button" aria-label="Close note">&times;</button>
       <div id="noteHeading" class="note-title">Dear Lovely People &hearts;</div>
-      <p class="note-body">
-         A cat is never just a pet; it's a little life filled with feelings, trust, and unconditional love.
+      <div class="note-divider" aria-hidden="true"></div>
+      <p id="noteQuote" class="note-body">
+        A cat is never just a pet; it's a little life filled with feelings, trust, and unconditional love.
       </p>
       <div class="note-sign">&mdash; Always wishing you happiness &#128062;</div>
+      <button id="noteCopyBtn" class="note-copy-btn" type="button">Copy quote</button>
+    </div>
+  </div>
+
+  <!-- Polaroid Memories Scrapbook Modal (Real Cropped Portrait Cards) -->
+  <div id="memBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="memHeading">
+    <div class="mem-panel">
+      <button id="memClose" class="modal-close" type="button" aria-label="Close memories">&times;</button>
+      <div id="memHeading" class="mem-heading">Little Memories &hearts;</div>
+      <div class="mem-sub">Tap any Polaroid card to flip it over</div>
+      <div class="polaroid-grid">
+        <div class="polaroid-card" role="button" tabindex="0" aria-label="Flip white kitty memory card">
+          <div class="polaroid-face polaroid-front">
+            <div id="cropLeftKitty" class="polaroid-art"></div>
+            <div class="polaroid-cap">White Kitty</div>
+            <div class="polaroid-tap">Tap to read &rarr;</div>
+          </div>
+          <div class="polaroid-face polaroid-back">
+            <div class="polaroid-back-title">White Kitty &hearts;</div>
+            <p>Soft like a whisper of moonlight, sitting close with quiet trust and gentle paws.</p>
+            <div class="polaroid-back-hint">Tap to flip back</div>
+          </div>
+        </div>
+
+        <div class="polaroid-card" role="button" tabindex="0" aria-label="Flip Anika memory card">
+          <div class="polaroid-face polaroid-front">
+            <div id="cropAnika" class="polaroid-art"></div>
+            <div class="polaroid-cap">Between Two Worlds</div>
+            <div class="polaroid-tap">Tap to read &rarr;</div>
+          </div>
+          <div class="polaroid-face polaroid-back">
+            <div class="polaroid-back-title">Pure Peace &hearts;</div>
+            <p>One heart in the middle, two tiny souls on either side—nothing else needed to feel home.</p>
+            <div class="polaroid-back-hint">Tap to flip back</div>
+          </div>
+        </div>
+
+        <div class="polaroid-card" role="button" tabindex="0" aria-label="Flip black kitty memory card">
+          <div class="polaroid-face polaroid-front">
+            <div id="cropRightKitty" class="polaroid-art"></div>
+            <div class="polaroid-cap">Black Kitty</div>
+            <div class="polaroid-tap">Tap to read &rarr;</div>
+          </div>
+          <div class="polaroid-face polaroid-back">
+            <div class="polaroid-back-title">Black Kitty &hearts;</div>
+            <p>Dark as midnight velvet with golden eyes watching over every quiet dream.</p>
+            <div class="polaroid-back-hint">Tap to flip back</div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
   <script>
     (() => {
-      // Edit these two lines anytime to customize!
+      // Edit these lines anytime to customize!
       const MUSIC_FILE = "./music.mp3";
-      const DEDICATION_TEXT = "Two tiny souls, silently filling my heart with the loudest love.♡";
+      const QUOTES = [
+        "Two tiny souls, silently filling my heart with the loudest love.♡",
+        "White like moonlight, black like midnight—both pure warmth.",
+        "No words needed when two little hearts curl right beside you.",
+        "A quiet universe built from soft purrs, tiny paws & love.♡"
+      ];
 
       const curtain = document.getElementById("curtain");
+      const curtainEyebrow = document.getElementById("curtainEyebrow");
+      const curtainCanvas = document.getElementById("curtainCanvas");
+      const cCtx = curtainCanvas.getContext("2d");
       const openBtn = document.getElementById("openBtn");
       const stage = document.getElementById("stage");
+      const zenToggleBtn = document.getElementById("zenToggleBtn");
+      const moonEl = document.getElementById("moonEl");
+      const themeColorMeta = document.getElementById("themeColorMeta");
       const portraitWrap = document.getElementById("portraitWrap");
+      const portraitHalo = document.getElementById("portraitHalo");
       const portraitFrame = document.getElementById("portraitFrame");
       const portraitImg = document.getElementById("portraitImg");
       const nameOverlay = document.getElementById("nameOverlay");
+      const dedicationEl = document.getElementById("dedicationEl");
       const typedText = document.getElementById("typedText");
       const typeCursor = document.getElementById("typeCursor");
       const canvas = document.getElementById("fxCanvas");
       const ctx = canvas.getContext("2d");
 
       const bgMusic = document.getElementById("bgMusic");
+      const musicPill = document.getElementById("musicPill");
       const vinylBtn = document.getElementById("vinylBtn");
       const musicLabel = document.getElementById("musicLabel");
       const volSlider = document.getElementById("volSlider");
@@ -729,37 +1368,127 @@
 
       const modeBtn = document.getElementById("modeBtn");
       const bgBtn = document.getElementById("bgBtn");
+      const memBtn = document.getElementById("memBtn");
       const replayBtn = document.getElementById("replayBtn");
       const saveBtn = document.getElementById("saveBtn");
       const noteBtn = document.getElementById("noteBtn");
+      const exportPopover = document.getElementById("exportPopover");
+      const exportDeskBtn = document.getElementById("exportDeskBtn");
+      const exportStoryBtn = document.getElementById("exportStoryBtn");
+
       const noteBackdrop = document.getElementById("noteBackdrop");
       const noteClose = document.getElementById("noteClose");
+      const noteQuote = document.getElementById("noteQuote");
+      const noteCopyBtn = document.getElementById("noteCopyBtn");
+
+      const memBackdrop = document.getElementById("memBackdrop");
+      const memClose = document.getElementById("memClose");
+      const polaroidCards = document.querySelectorAll(".polaroid-card");
+      const cropLeftKitty = document.getElementById("cropLeftKitty");
+      const cropAnika = document.getElementById("cropAnika");
+      const cropRightKitty = document.getElementById("cropRightKitty");
 
       bgMusic.src = MUSIC_FILE;
       bgMusic.volume = 0;
 
+      // Time-aware greeting on intro eyebrow
+      function setGreetingByTime() {
+        const hr = new Date().getHours();
+        let label = "Hello, world";
+        if (hr >= 5 && hr < 12) label = "Good morning";
+        else if (hr >= 12 && hr < 17) label = "Warm afternoon";
+        else if (hr >= 17 && hr < 21) label = "Lovely evening";
+        else label = "Sweet midnight";
+        curtainEyebrow.innerHTML = `&bull; ${label} &bull;`;
+      }
+      setGreetingByTime();
+
       const VIEW_MODES = ["hd", "ascii"];
-      const VIEW_LABELS = { hd: "View: Crystal HD", ascii: "View: ASCII Art" };
+      const VIEW_LABELS = {
+        hd: { full: "View: Crystal HD", short: "HD" },
+        ascii: { full: "View: ASCII Art", short: "ASCII" }
+      };
 
       const BG_MODES = ["twilight", "rose", "midnight"];
       const BG_LABELS = {
-        twilight: "Theme: Twilight",
-        rose: "Theme: Soft Rose",
-        midnight: "Theme: Midnight"
+        twilight: { full: "Theme: Twilight", short: "Twilight" },
+        rose: { full: "Theme: Soft Rose", short: "Rose" },
+        midnight: { full: "Theme: Midnight", short: "Midnight" }
       };
+
+      const THEME_PALETTES = {
+        twilight: {
+          themeColor: "#160e26",
+          bgInner: "#2c1a3d",
+          bgOuter: "#07040d",
+          stars: ["255, 224, 238", "255, 246, 214", "205, 228, 255", "255, 255, 255"],
+          petal: "255, 178, 212",
+          fireflyInner: "255, 232, 168",
+          fireflyOuter: "255, 210, 120",
+          meteorHead: "255, 240, 248",
+          meteorTail: "255, 210, 235",
+          constellation: "255, 214, 236",
+          moonFill: "rgba(255, 245, 224, 0.92)",
+          moonGlow: "rgba(255, 232, 188, 0.52)",
+          haloInner: "rgba(255, 186, 222, 0.30)",
+          haloOuter: "rgba(170, 202, 255, 0)"
+        },
+        rose: {
+          themeColor: "#220f24",
+          bgInner: "#46203d",
+          bgOuter: "#0a050d",
+          stars: ["255, 214, 228", "255, 236, 220", "255, 186, 214", "255, 245, 248"],
+          petal: "255, 152, 192",
+          fireflyInner: "255, 216, 198",
+          fireflyOuter: "255, 170, 196",
+          meteorHead: "255, 232, 240",
+          meteorTail: "255, 170, 206",
+          constellation: "255, 196, 218",
+          moonFill: "rgba(255, 232, 228, 0.94)",
+          moonGlow: "rgba(255, 190, 210, 0.52)",
+          haloInner: "rgba(255, 168, 204, 0.34)",
+          haloOuter: "rgba(255, 214, 188, 0)"
+        },
+        midnight: {
+          themeColor: "#070914",
+          bgInner: "#141a32",
+          bgOuter: "#000000",
+          stars: ["204, 226, 255", "235, 244, 255", "168, 204, 255", "255, 255, 255"],
+          petal: "194, 216, 255",
+          fireflyInner: "196, 226, 255",
+          fireflyOuter: "128, 176, 255",
+          meteorHead: "234, 245, 255",
+          meteorTail: "148, 196, 255",
+          constellation: "178, 212, 255",
+          moonFill: "rgba(232, 242, 255, 0.94)",
+          moonGlow: "rgba(186, 216, 255, 0.52)",
+          haloInner: "rgba(164, 204, 255, 0.28)",
+          haloOuter: "rgba(120, 152, 255, 0)"
+        }
+      };
+
+      const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const isHttpOrigin = location.protocol === "http:" || location.protocol === "https:";
 
       let state = {
         opened: false,
+        hintShown: false,
+        zenMode: false,
+        quoteIdx: 0,
         viewMode: "hd",
         bgIdx: 0,
         targetVolume: 0.65,
         musicWanted: true,
         musicPlaying: false,
         musicMissing: false,
+        ambientPlaying: false,
+        audioEnergy: 0,
+        cropsBuilt: false,
         width: window.innerWidth,
         height: window.innerHeight,
         dpr: Math.min(window.devicePixelRatio || 1, 2),
         rafId: null,
+        curtainRafId: null,
         assembleStart: 0,
         assembling: false,
         asciiParticles: [],
@@ -772,56 +1501,300 @@
       };
 
       let stars = [];
+      let curtainOrbs = [];
+      let curtainStars = [];
       let meteors = [];
       let bursts = [];
+      let whispers = [];
+      let trail = [];
+      let constellationLinks = [];
       let petals = [];
       let fireflies = [];
       let toastTimer = null;
       let typeTimer = null;
+      let cursorDoneTimer = null;
+      let quoteTimer = null;
       let fadeTimer = null;
+      let ambientTimer = null;
+      let ambientStep = 0;
       let mouse = { x: -9999, y: -9999, active: false };
+      let lastTrailTime = 0;
+      let lastConstNode = null;
 
-      function showToast(msg) {
+      // Audio / Analyser refs
+      let audioCtx = null;
+      let analyser = null;
+      let freqData = null;
+      let mediaSrcConnected = false;
+
+      // Subtle hidden heart constellation relative to screen orientation
+      const HEART_SHAPE = [
+        [0, 0.35], [-0.45, -0.05], [-0.65, -0.45], [-0.3, -0.78], [0, -0.42],
+        [0.3, -0.78], [0.65, -0.45], [0.45, -0.05], [0, 0.35]
+      ];
+
+      function getActivePalette() {
+        return THEME_PALETTES[BG_MODES[state.bgIdx]];
+      }
+
+      function showToast(msg, duration = 2600) {
         toastEl.textContent = msg;
         toastEl.classList.add("show");
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2400);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), duration);
       }
 
-      // ---------------- Subtle Synthesized Chime Fallback ----------------
-      let audioCtx = null;
-      function playSoftChime(freq = 783.99, vol = 0.045, dur = 0.8) {
-        try {
-          if (!audioCtx) {
-            const AC = window.AudioContext || window.webkitAudioContext;
-            if (!AC) return;
-            audioCtx = new AC();
+      function setBtnLabels(btn, labelObj) {
+        btn.innerHTML = `<span class="lbl-full">${labelObj.full}</span><span class="lbl-short">${labelObj.short}</span>`;
+      }
+
+      function toggleZenMode(force) {
+        const next = typeof force === "boolean" ? force : !state.zenMode;
+        state.zenMode = next;
+        stage.classList.toggle("zen-mode", next);
+        exportPopover.classList.remove("open");
+        if (next) {
+          showToast("Zen mode · tap eye or press H to return", 2400);
+        }
+      }
+
+      // ---------------- Real Cropped Polaroid Photos ----------------
+      function populatePolaroidCrops() {
+        if (state.cropsBuilt || !portraitImg.complete || portraitImg.naturalWidth === 0) return;
+        state.cropsBuilt = true;
+        const nw = portraitImg.naturalWidth;
+        const nh = portraitImg.naturalHeight;
+
+        const makeCrop = (rx, ry, rw, rh, targetEl) => {
+          const cc = document.createElement("canvas");
+          const outW = 360;
+          const outH = 300;
+          cc.width = outW;
+          cc.height = outH;
+          const c = cc.getContext("2d");
+          c.fillStyle = "#160e26";
+          c.fillRect(0, 0, outW, outH);
+
+          const sx = nw * rx;
+          const sy = nh * ry;
+          const sw = nw * rw;
+          const sh = nh * rh;
+
+          // Cover-fit crop
+          const scale = Math.max(outW / sw, outH / sh);
+          const dw = sw * scale;
+          const dh = sh * scale;
+          c.drawImage(portraitImg, sx, sy, sw, sh, (outW - dw) * 0.5, (outH - dh) * 0.5, dw, dh);
+          targetEl.style.backgroundImage = `url(${cc.toDataURL("image/png")})`;
+        };
+
+        // Left: white kitty, Center: Anika, Right: black kitty
+        makeCrop(0.05, 0.22, 0.36, 0.72, cropLeftKitty);
+        makeCrop(0.28, 0.04, 0.44, 0.88, cropAnika);
+        makeCrop(0.58, 0.22, 0.38, 0.72, cropRightKitty);
+      }
+
+      if (portraitImg.complete) {
+        populatePolaroidCrops();
+      } else {
+        portraitImg.addEventListener("load", populatePolaroidCrops);
+      }
+
+      // ---------------- Living Bokeh & Starry Curtain Canvas ----------------
+      function initCurtainAmbient() {
+        curtainOrbs = [];
+        const orbPalette = [
+          "255, 178, 222",
+          "172, 206, 255",
+          "224, 176, 255",
+          "255, 224, 186"
+        ];
+        for (let i = 0; i < 16; i++) {
+          curtainOrbs.push({
+            x: Math.random() * state.width,
+            y: Math.random() * state.height,
+            r: 40 + Math.random() * 110,
+            vx: (Math.random() - 0.5) * 0.28,
+            vy: -0.12 - Math.random() * 0.24,
+            phase: Math.random() * Math.PI * 2,
+            speed: 0.008 + Math.random() * 0.012,
+            color: orbPalette[i % orbPalette.length]
+          });
+        }
+        curtainStars = [];
+        for (let i = 0; i < 65; i++) {
+          curtainStars.push({
+            x: Math.random() * state.width,
+            y: Math.random() * state.height,
+            r: 0.7 + Math.random() * 1.5,
+            phase: Math.random() * Math.PI * 2,
+            speed: 0.015 + Math.random() * 0.03
+          });
+        }
+      }
+
+      function renderCurtain() {
+        if (state.opened) {
+          state.curtainRafId = null;
+          return;
+        }
+        const w = state.width;
+        const h = state.height;
+        cCtx.clearRect(0, 0, w, h);
+
+        for (let i = 0; i < curtainOrbs.length; i++) {
+          const o = curtainOrbs[i];
+          if (!reducedMotion) {
+            o.x += o.vx;
+            o.y += o.vy;
+            o.phase += o.speed;
+            if (o.y < -o.r) { o.y = h + o.r; o.x = Math.random() * w; }
+            if (o.x < -o.r) o.x = w + o.r;
+            if (o.x > w + o.r) o.x = -o.r;
           }
-          if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
-          const now = audioCtx.currentTime;
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
+
+          const a = 0.05 + 0.06 * (0.5 + 0.5 * Math.sin(o.phase));
+          const g = cCtx.createRadialGradient(o.x, o.y, 0, o.x, o.y, o.r);
+          g.addColorStop(0, `rgba(${o.color}, ${a.toFixed(3)})`);
+          g.addColorStop(1, `rgba(${o.color}, 0)`);
+          cCtx.fillStyle = g;
+          cCtx.beginPath();
+          cCtx.arc(o.x, o.y, o.r, 0, Math.PI * 2);
+          cCtx.fill();
+        }
+
+        for (let i = 0; i < curtainStars.length; i++) {
+          const s = curtainStars[i];
+          if (!reducedMotion) s.phase += s.speed;
+          const a = 0.2 + 0.68 * (0.5 + 0.5 * Math.sin(s.phase));
+          cCtx.fillStyle = `rgba(255, 244, 252, ${a.toFixed(2)})`;
+          cCtx.beginPath();
+          cCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          cCtx.fill();
+        }
+
+        if (!reducedMotion) {
+          state.curtainRafId = requestAnimationFrame(renderCurtain);
+        }
+      }
+
+      // ---------------- Chime, Music-Box & Safe Audio Analyser ----------------
+      const MUSIC_BOX_NOTES = [
+        523.25, 659.25, 783.99, 659.25,
+        587.33, 739.99, 880.0, 659.25,
+        493.88, 659.25, 783.99, 987.77,
+        523.25, 659.25, 783.99, 523.25
+      ];
+
+      function ensureAudioCtx() {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return null;
+          audioCtx = new AC();
+        }
+        if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+        return audioCtx;
+      }
+
+      // Only connect Web Audio Analyser on http/https so local file:// never goes silent
+      function setupAudioAnalyser() {
+        if (mediaSrcConnected || !isHttpOrigin) return;
+        try {
+          const ac = ensureAudioCtx();
+          if (!ac) return;
+          const srcNode = ac.createMediaElementSource(bgMusic);
+          analyser = ac.createAnalyser();
+          analyser.fftSize = 64;
+          analyser.smoothingTimeConstant = 0.82;
+          srcNode.connect(analyser);
+          analyser.connect(ac.destination);
+          freqData = new Uint8Array(analyser.frequencyBinCount);
+          mediaSrcConnected = true;
+        } catch (e) {
+          // Safe fallback to gentle pulse
+        }
+      }
+
+      function sampleAudioEnergy(now) {
+        if (state.musicPlaying && analyser && freqData) {
+          analyser.getByteFrequencyData(freqData);
+          let sum = 0;
+          const bins = Math.min(8, freqData.length);
+          for (let i = 0; i < bins; i++) sum += freqData[i];
+          const norm = sum / (bins * 255);
+          state.audioEnergy += (norm - state.audioEnergy) * 0.22;
+        } else if (state.musicPlaying || state.ambientPlaying) {
+          const pulse = 0.28 + 0.2 * Math.sin(now * 0.0049);
+          state.audioEnergy += (pulse - state.audioEnergy) * 0.12;
+        } else {
+          state.audioEnergy += (0 - state.audioEnergy) * 0.08;
+        }
+      }
+
+      function playSoftChime(freq = 783.99, vol = 0.045, dur = 0.85) {
+        if (vol <= 0.0001) return;
+        try {
+          const ac = ensureAudioCtx();
+          if (!ac) return;
+          const now = ac.currentTime;
+          const osc = ac.createOscillator();
+          const gain = ac.createGain();
           osc.type = "sine";
           osc.frequency.setValueAtTime(freq, now);
           gain.gain.setValueAtTime(0.0001, now);
-          gain.gain.exponentialRampToValueAtTime(vol, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(vol, now + 0.018);
           gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
           osc.connect(gain);
-          gain.connect(audioCtx.destination);
+          gain.connect(ac.destination);
           osc.start(now);
-          osc.stop(now + dur + 0.05);
+          osc.stop(now + dur + 0.06);
         } catch (e) {}
       }
 
-      // ---------------- Smooth Audio Fade-In Controller ----------------
+      function startAmbientMusicBox() {
+        if (state.ambientPlaying) return;
+        state.ambientPlaying = true;
+        updateMusicUI();
+        const playNext = () => {
+          if (!state.ambientPlaying || state.musicPlaying) return;
+          const v = state.targetVolume;
+          if (v <= 0.001) {
+            ambientStep++;
+            return;
+          }
+          const freq = MUSIC_BOX_NOTES[ambientStep % MUSIC_BOX_NOTES.length];
+          ambientStep++;
+          playSoftChime(freq, 0.036 * v, 1.4);
+          if (ambientStep % 4 === 1) {
+            playSoftChime(freq * 0.5, 0.018 * v, 2.1);
+          }
+        };
+        playNext();
+        ambientTimer = setInterval(playNext, 640);
+      }
+
+      function stopAmbientMusicBox() {
+        state.ambientPlaying = false;
+        clearInterval(ambientTimer);
+        ambientTimer = null;
+        updateMusicUI();
+      }
+
+      function isAnyAudioPlaying() {
+        return state.musicPlaying || state.ambientPlaying;
+      }
+
       function updateMusicUI() {
-        vinylBtn.classList.toggle("spinning", state.musicPlaying);
+        const playing = isAnyAudioPlaying() && state.targetVolume > 0.001;
+        vinylBtn.classList.toggle("spinning", playing);
+        musicPill.classList.toggle("playing", playing);
+
         if (state.musicMissing) {
-          musicLabel.textContent = "Add music.mp3 on GitHub ♪";
+          musicLabel.textContent = state.ambientPlaying ? (state.targetVolume <= 0.001 ? "Muted" : "Music Box ♪") : "Music Box";
         } else if (!state.musicWanted || !state.musicPlaying) {
           musicLabel.textContent = "Play Music";
         } else {
-          musicLabel.textContent = "Playing ♪";
+          musicLabel.textContent = state.targetVolume <= 0.001 ? "Muted" : "Playing ♪";
         }
       }
 
@@ -841,14 +1814,16 @@
 
       function startMusicWithFade() {
         if (state.musicMissing) {
-          updateMusicUI();
+          startAmbientMusicBox();
           return;
         }
+        setupAudioAnalyser();
         state.musicWanted = true;
         bgMusic.volume = 0;
         const p = bgMusic.play();
         if (p && typeof p.then === "function") {
           p.then(() => {
+            stopAmbientMusicBox();
             state.musicPlaying = true;
             updateMusicUI();
             fadeMusicTo(state.targetVolume, 2400);
@@ -861,8 +1836,12 @@
 
       function toggleMusic() {
         if (state.musicMissing) {
-          showToast("Upload music.mp3 beside index.html on GitHub ♪");
-          playSoftChime(659.25, 0.04, 0.6);
+          if (state.ambientPlaying) {
+            stopAmbientMusicBox();
+          } else {
+            startAmbientMusicBox();
+            showToast("Playing soft music box ♪");
+          }
           return;
         }
         if (state.musicPlaying) {
@@ -878,10 +1857,15 @@
       bgMusic.addEventListener("error", () => {
         state.musicMissing = true;
         state.musicPlaying = false;
-        updateMusicUI();
+        if (state.opened && state.musicWanted) {
+          startAmbientMusicBox();
+        } else {
+          updateMusicUI();
+        }
       });
 
       bgMusic.addEventListener("play", () => {
+        stopAmbientMusicBox();
         state.musicPlaying = true;
         updateMusicUI();
       });
@@ -891,37 +1875,83 @@
         updateMusicUI();
       });
 
-      // ---------------- Typewriter Dedication ----------------
-      function runTypewriter() {
+      // ---------------- Mobile Gyroscope 3D Parallax ----------------
+      function enableGyroscope() {
+        const attach = () => {
+          window.addEventListener("deviceorientation", (e) => {
+            if (!state.opened || reducedMotion) return;
+            if (typeof e.gamma !== "number" || typeof e.beta !== "number") return;
+            const g = Math.max(-25, Math.min(25, e.gamma));
+            const b = Math.max(-25, Math.min(25, e.beta - 35));
+            state.targetTiltX = (g / 25) * 7.5;
+            state.targetTiltY = -(b / 25) * 5.5;
+          });
+        };
+        if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") {
+          DeviceOrientationEvent.requestPermission().then((res) => {
+            if (res === "granted") attach();
+          }).catch(() => {});
+        } else if (typeof DeviceOrientationEvent !== "undefined") {
+          attach();
+        }
+      }
+
+      // ---------------- Typewriter & Rotating Poetic Quotes ----------------
+      function runTypewriter(text = QUOTES[state.quoteIdx]) {
         clearInterval(typeTimer);
+        clearTimeout(cursorDoneTimer);
         typedText.textContent = "";
         typeCursor.classList.remove("done");
         let idx = 0;
         typeTimer = setInterval(() => {
-          typedText.textContent += DEDICATION_TEXT[idx];
+          typedText.textContent += text[idx];
           idx++;
-          if (idx >= DEDICATION_TEXT.length) {
+          if (idx >= text.length) {
             clearInterval(typeTimer);
-            setTimeout(() => typeCursor.classList.add("done"), 1800);
+            cursorDoneTimer = setTimeout(() => typeCursor.classList.add("done"), 1800);
           }
-        }, 48);
+        }, 44);
       }
 
-      // ---------------- Stars, Shooting Stars & Zone Bursts ----------------
+      function nextQuote(withChime = false) {
+        state.quoteIdx = (state.quoteIdx + 1) % QUOTES.length;
+        dedicationEl.classList.add("fading");
+        setTimeout(() => {
+          dedicationEl.classList.remove("fading");
+          runTypewriter(QUOTES[state.quoteIdx]);
+          if (withChime && !isAnyAudioPlaying()) {
+            playSoftChime(880, 0.03 * state.targetVolume, 0.65);
+          }
+        }, 360);
+      }
+
+      function startQuoteRotation() {
+        clearInterval(quoteTimer);
+        quoteTimer = setInterval(() => {
+          if (state.opened && !noteBackdrop.classList.contains("open") && !memBackdrop.classList.contains("open")) {
+            nextQuote(false);
+          }
+        }, 11500);
+      }
+
+      // ---------------- Stars, Meteors, Whispers & Live Constellations ----------------
       function initStars() {
         stars = [];
-        const count = Math.min(110, Math.max(45, Math.floor((state.width * state.height) / 12500)));
-        const palette = ["255, 224, 238", "255, 246, 214", "205, 228, 255", "255, 255, 255"];
+        constellationLinks = [];
+        lastConstNode = null;
+        const count = Math.min(120, Math.max(48, Math.floor((state.width * state.height) / 11800)));
         for (let i = 0; i < count; i++) {
           stars.push({
             x: Math.random() * state.width,
             y: Math.random() * state.height,
+            drawX: 0,
+            drawY: 0,
             depth: 0.3 + Math.random() * 0.9,
             vy: -0.05 - Math.random() * 0.14,
             r: 0.8 + Math.random() * 1.8,
             phase: Math.random() * Math.PI * 2,
             speed: 0.018 + Math.random() * 0.025,
-            color: palette[Math.floor(Math.random() * palette.length)]
+            colorIdx: Math.floor(Math.random() * 4)
           });
         }
       }
@@ -955,41 +1985,84 @@
         }
       }
 
-      function spawnMeteor() {
-        const startX = Math.random() * state.width * 0.8 + state.width * 0.1;
-        const startY = Math.random() * state.height * 0.25;
+      function spawnMeteor(originX, originY) {
+        const startX = typeof originX === "number" ? originX : Math.random() * state.width * 0.8 + state.width * 0.1;
+        const startY = typeof originY === "number" ? originY : Math.random() * state.height * 0.25;
         meteors.push({
           x: startX,
           y: startY,
           vx: -5.5 - Math.random() * 3.5,
           vy: 2.6 + Math.random() * 1.8,
-          len: 75 + Math.random() * 55,
+          len: 80 + Math.random() * 55,
           alpha: 1,
-          decay: 0.018 + Math.random() * 0.01
+          decay: 0.017 + Math.random() * 0.01
         });
       }
 
-      function spawnZoneBurst(x, y, count = 11) {
-        const rect = portraitWrap.getBoundingClientRect();
-        const rel = rect.width > 0 ? (x - rect.left) / rect.width : 0.5;
-        let glyphs, colors, freq;
+      function triggerMoonShower() {
+        exportPopover.classList.remove("open");
+        const rect = moonEl.getBoundingClientRect();
+        const cx = rect.left + rect.width * 0.45;
+        const cy = rect.top + rect.height * 0.45;
+        for (let i = 0; i < 5; i++) {
+          setTimeout(() => {
+            spawnMeteor(
+              cx + (Math.random() - 0.2) * 140,
+              cy + (Math.random() - 0.3) * 60
+            );
+          }, i * 210);
+        }
+        playSoftChime(1046.5, 0.045 * state.targetVolume, 1.2);
+        setTimeout(() => playSoftChime(1318.5, 0.035 * state.targetVolume, 1.0), 140);
+        showToast("Wish upon a star", 2600);
+      }
 
+      function spawnWhisper(x, y, text, color) {
+        whispers.push({
+          x,
+          y: y - 16,
+          vy: -0.65,
+          text,
+          color,
+          alpha: 1,
+          decay: 0.014
+        });
+      }
+
+      function spawnZoneBurst(x, y, count = 11, withWhisper = false) {
+        const rect = portraitWrap.getBoundingClientRect();
+        const insidePortrait =
+          x >= rect.left - 18 && x <= rect.right + 18 &&
+          y >= rect.top - 18 && y <= rect.bottom + 18;
+        const rel = rect.width > 0 ? (x - rect.left) / rect.width : 0.5;
+
+        let glyphs, colors, freq, label, labelColor;
         if (rel < 0.35) {
-          glyphs = ["✦", "✧", "⋆", "·"];
+          glyphs = ["♡", "·", "○"];
           colors = ["#ffffff", "#e5f1ff", "#d4e8ff"];
           freq = 987.77;
+          label = "White Kitty ♡";
+          labelColor = "#e8f3ff";
         } else if (rel > 0.65) {
-          glyphs = ["★", "✧", "✦"];
+          glyphs = ["★", "♡", "·"];
           colors = ["#ffd670", "#ffe6a6", "#ffb84d"];
           freq = 587.33;
+          label = "Black Kitty ♡";
+          labelColor = "#ffe29a";
         } else {
-          glyphs = ["♡", "♥", "✦"];
+          glyphs = ["♡", "♥"];
           colors = ["#ff9ec9", "#ffd9ea", "#ff7db8"];
           freq = 783.99;
+          label = "Anika ♡";
+          labelColor = "#ffc2de";
         }
 
-        if (!state.musicPlaying) {
-          playSoftChime(freq, 0.04, 0.72);
+        if (!isAnyAudioPlaying()) {
+          playSoftChime(freq, 0.04 * state.targetVolume, 0.72);
+        }
+
+        if (withWhisper && insidePortrait) {
+          spawnWhisper(x, y, label, labelColor);
         }
 
         for (let i = 0; i < count; i++) {
@@ -1007,6 +2080,30 @@
             glyph: glyphs[Math.floor(Math.random() * glyphs.length)],
             color: colors[Math.floor(Math.random() * colors.length)]
           });
+        }
+      }
+
+      // Live star-object references so constellation lines NEVER drift!
+      function tryConstellationLink(px, py) {
+        let nearest = null;
+        let minDist = 76;
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          const d = Math.hypot(px - s.drawX, py - s.drawY);
+          if (d < minDist) {
+            minDist = d;
+            nearest = s;
+          }
+        }
+        if (nearest) {
+          if (lastConstNode && lastConstNode !== nearest) {
+            const d2 = Math.hypot(lastConstNode.drawX - nearest.drawX, lastConstNode.drawY - nearest.drawY);
+            if (d2 > 18 && d2 < 185) {
+              constellationLinks.push({ s1: lastConstNode, s2: nearest, alpha: 0.75 });
+              if (constellationLinks.length > 26) constellationLinks.shift();
+            }
+          }
+          lastConstNode = nearest;
         }
       }
 
@@ -1086,49 +2183,117 @@
         state.width = window.innerWidth;
         state.height = window.innerHeight;
         state.dpr = Math.min(window.devicePixelRatio || 1, 2);
+
         canvas.width = Math.floor(state.width * state.dpr);
         canvas.height = Math.floor(state.height * state.dpr);
         ctx.setTransform(state.dpr, 0, 0, state.dpr, 0, 0);
+
+        curtainCanvas.width = Math.floor(state.width * state.dpr);
+        curtainCanvas.height = Math.floor(state.height * state.dpr);
+        cCtx.setTransform(state.dpr, 0, 0, state.dpr, 0, 0);
+
         initStars();
+        initCurtainAmbient();
         initPetalsAndFireflies();
         if (state.viewMode === "ascii") {
           buildAsciiParticles(false);
+        }
+        if (!state.opened) {
+          renderCurtain();
         }
       }
 
       function render(now) {
         const w = state.width;
         const h = state.height;
+        const pal = getActivePalette();
         ctx.clearRect(0, 0, w, h);
 
-        // Smooth 3D parallax tilt for portrait
-        state.tiltX += (state.targetTiltX - state.tiltX) * 0.08;
-        state.tiltY += (state.targetTiltY - state.tiltY) * 0.08;
-        if (state.opened) {
-          portraitWrap.style.transform =
-            `rotateX(${state.tiltY.toFixed(2)}deg) rotateY(${state.tiltX.toFixed(2)}deg) scale(1)`;
+        sampleAudioEnergy(now);
+        const beat = state.audioEnergy;
+
+        if (!reducedMotion) {
+          state.tiltX += (state.targetTiltX - state.tiltX) * 0.08;
+          state.tiltY += (state.targetTiltY - state.tiltY) * 0.08;
+          if (state.opened) {
+            portraitWrap.style.transform =
+              `rotateX(${state.tiltY.toFixed(2)}deg) rotateY(${state.tiltX.toFixed(2)}deg) scale(1)`;
+            const haloScale = 1 + 0.045 * Math.sin(now * 0.0014) + beat * 0.14;
+            const haloOpacity = Math.min(1, 0.78 + beat * 0.34);
+            portraitHalo.style.transform = `translateZ(-24px) scale(${haloScale.toFixed(3)})`;
+            portraitHalo.style.opacity = haloOpacity.toFixed(2);
+          }
         }
 
-        // 1. Twinkling parallax stars
-        const pxShift = state.tiltX * 1.8;
-        const pyShift = state.tiltY * 1.4;
+        // 0. Responsive hidden heart constellation (positioned cleanly below top bar on mobile)
+        const isPortrait = w < 600;
+        const hcx = isPortrait ? w * 0.22 : w * 0.15;
+        const hcy = isPortrait ? Math.max(138, h * 0.21) : h * 0.21;
+        const hScale = isPortrait ? 40 : 54;
+        const heartAlpha = 0.08 + 0.07 * (0.5 + 0.5 * Math.sin(now * 0.0015)) + beat * 0.12;
+        ctx.save();
+        ctx.strokeStyle = `rgba(${pal.constellation}, ${heartAlpha.toFixed(3)})`;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        for (let i = 0; i < HEART_SHAPE.length; i++) {
+          const hx = hcx + HEART_SHAPE[i][0] * hScale;
+          const hy = hcy + HEART_SHAPE[i][1] * hScale;
+          if (i === 0) ctx.moveTo(hx, hy);
+          else ctx.lineTo(hx, hy);
+        }
+        ctx.stroke();
+        ctx.fillStyle = `rgba(${pal.constellation}, ${(heartAlpha * 2.1).toFixed(3)})`;
+        for (let i = 0; i < HEART_SHAPE.length - 1; i++) {
+          const hx = hcx + HEART_SHAPE[i][0] * hScale;
+          const hy = hcy + HEART_SHAPE[i][1] * hScale;
+          ctx.beginPath();
+          ctx.arc(hx, hy, 1.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+
+        // 1. Twinkling parallax stars (compute live drawX, drawY first)
+        const pxShift = reducedMotion ? 0 : state.tiltX * 1.8;
+        const pyShift = reducedMotion ? 0 : state.tiltY * 1.4;
         for (let i = 0; i < stars.length; i++) {
           const s = stars[i];
-          s.y += s.vy;
-          s.phase += s.speed;
-          if (s.y < -6) s.y = h + 6;
-
-          const drawX = s.x + pxShift * s.depth;
-          const drawY = s.y - pyShift * s.depth;
-          const a = 0.25 + 0.62 * (0.5 + 0.5 * Math.sin(s.phase));
-          ctx.fillStyle = `rgba(${s.color}, ${a.toFixed(2)})`;
+          if (!reducedMotion) {
+            s.y += s.vy;
+            s.phase += s.speed;
+            if (s.y < -6) s.y = h + 6;
+          }
+          s.drawX = s.x + pxShift * s.depth;
+          s.drawY = s.y - pyShift * s.depth;
+          const a = Math.min(1, 0.25 + 0.62 * (0.5 + 0.5 * Math.sin(s.phase)) + beat * 0.25);
+          ctx.fillStyle = `rgba(${pal.stars[s.colorIdx]}, ${a.toFixed(2)})`;
           ctx.beginPath();
-          ctx.arc(drawX, drawY, s.r, 0, Math.PI * 2);
+          ctx.arc(s.drawX, s.drawY, s.r + beat * 0.55, 0, Math.PI * 2);
           ctx.fill();
         }
 
+        // 1.5 Pixel-perfect living constellation links attached to moving stars!
+        for (let i = constellationLinks.length - 1; i >= 0; i--) {
+          const cl = constellationLinks[i];
+          cl.alpha -= 0.0042;
+          if (cl.alpha <= 0) {
+            constellationLinks.splice(i, 1);
+            continue;
+          }
+          // Skip link if a star wrapped from top to bottom
+          if (Math.abs(cl.s1.drawY - cl.s2.drawY) > h * 0.5) {
+            constellationLinks.splice(i, 1);
+            continue;
+          }
+          ctx.strokeStyle = `rgba(${pal.constellation}, ${cl.alpha.toFixed(3)})`;
+          ctx.lineWidth = 1.1;
+          ctx.beginPath();
+          ctx.moveTo(cl.s1.drawX, cl.s1.drawY);
+          ctx.lineTo(cl.s2.drawX, cl.s2.drawY);
+          ctx.stroke();
+        }
+
         // 2. Occasional shooting star
-        if (now > state.nextMeteorTime && state.opened) {
+        if (!reducedMotion && now > state.nextMeteorTime && state.opened) {
           spawnMeteor();
           state.nextMeteorTime = now + 4200 + Math.random() * 5200;
         }
@@ -1143,8 +2308,8 @@
             continue;
           }
           const grad = ctx.createLinearGradient(m.x, m.y, m.x - m.vx * (m.len / 6), m.y - m.vy * (m.len / 6));
-          grad.addColorStop(0, `rgba(255, 240, 248, ${m.alpha.toFixed(2)})`);
-          grad.addColorStop(1, "rgba(255, 210, 235, 0)");
+          grad.addColorStop(0, `rgba(${pal.meteorHead}, ${m.alpha.toFixed(2)})`);
+          grad.addColorStop(1, `rgba(${pal.meteorTail}, 0)`);
           ctx.strokeStyle = grad;
           ctx.lineWidth = 2;
           ctx.beginPath();
@@ -1176,7 +2341,7 @@
             let tx = p.sx + (p.bx - p.sx) * ease;
             let ty = p.sy + (p.by - p.sy) * ease;
 
-            if (progress >= 0.9 && mouse.active) {
+            if (progress >= 0.9 && mouse.active && !reducedMotion) {
               const dx = mouse.x - p.bx;
               const dy = mouse.y - p.by;
               const distSq = dx * dx + dy * dy;
@@ -1197,50 +2362,70 @@
           if (state.assembling && allDone) state.assembling = false;
         }
 
-        // 3.5 Soft drifting rose petals & golden fireflies
-        for (let i = 0; i < petals.length; i++) {
-          const pt = petals[i];
-          pt.sway += 0.022;
-          pt.x += pt.vx + Math.sin(pt.sway) * 0.38;
-          pt.y += pt.vy;
-          pt.rot += pt.vRot;
-          if (pt.y > h + 16) {
-            pt.y = -16;
-            pt.x = Math.random() * w * 1.1;
-          }
-          if (pt.x < -18) pt.x = w + 16;
+        // 3.5 Soft drifting petals & glowing fireflies
+        if (!reducedMotion) {
+          for (let i = 0; i < petals.length; i++) {
+            const pt = petals[i];
+            pt.sway += 0.022;
+            pt.x += pt.vx + Math.sin(pt.sway) * 0.38;
+            pt.y += pt.vy;
+            pt.rot += pt.vRot;
+            if (pt.y > h + 16) {
+              pt.y = -16;
+              pt.x = Math.random() * w * 1.1;
+            }
+            if (pt.x < -18) pt.x = w + 16;
 
-          ctx.save();
-          ctx.translate(pt.x, pt.y);
-          ctx.rotate(pt.rot);
-          ctx.fillStyle = `rgba(255, 178, 212, ${pt.alpha.toFixed(2)})`;
-          ctx.beginPath();
-          ctx.ellipse(0, 0, pt.size, pt.size * 0.56, 0, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
+            ctx.save();
+            ctx.translate(pt.x, pt.y);
+            ctx.rotate(pt.rot);
+            ctx.fillStyle = `rgba(${pal.petal}, ${pt.alpha.toFixed(2)})`;
+            ctx.beginPath();
+            ctx.ellipse(0, 0, pt.size, pt.size * 0.56, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+
+          for (let i = 0; i < fireflies.length; i++) {
+            const ff = fireflies[i];
+            ff.x += ff.vx;
+            ff.y += ff.vy;
+            ff.phase += ff.speed;
+            if (ff.x < -10) ff.x = w + 10;
+            if (ff.x > w + 10) ff.x = -10;
+            if (ff.y < -10) ff.y = h + 10;
+            if (ff.y > h + 10) ff.y = -10;
+
+            const glow = Math.min(1, 0.25 + 0.6 * (0.5 + 0.5 * Math.sin(ff.phase)) + beat * 0.32);
+            const rr = ff.r * (4.2 + beat * 1.8);
+            const fg = ctx.createRadialGradient(ff.x, ff.y, 0, ff.x, ff.y, rr);
+            fg.addColorStop(0, `rgba(${pal.fireflyInner}, ${glow.toFixed(2)})`);
+            fg.addColorStop(1, `rgba(${pal.fireflyOuter}, 0)`);
+            ctx.fillStyle = fg;
+            ctx.beginPath();
+            ctx.arc(ff.x, ff.y, rr, 0, Math.PI * 2);
+            ctx.fill();
+          }
         }
 
-        for (let i = 0; i < fireflies.length; i++) {
-          const ff = fireflies[i];
-          ff.x += ff.vx;
-          ff.y += ff.vy;
-          ff.phase += ff.speed;
-          if (ff.x < -10) ff.x = w + 10;
-          if (ff.x > w + 10) ff.x = -10;
-          if (ff.y < -10) ff.y = h + 10;
-          if (ff.y > h + 10) ff.y = -10;
-
-          const glow = 0.25 + 0.65 * (0.5 + 0.5 * Math.sin(ff.phase));
-          const fg = ctx.createRadialGradient(ff.x, ff.y, 0, ff.x, ff.y, ff.r * 4.5);
-          fg.addColorStop(0, `rgba(255, 232, 168, ${glow.toFixed(2)})`);
-          fg.addColorStop(1, "rgba(255, 210, 120, 0)");
-          ctx.fillStyle = fg;
+        // 3.8 Cursor / touch stardust trail
+        for (let i = trail.length - 1; i >= 0; i--) {
+          const t = trail[i];
+          t.alpha -= 0.032;
+          t.r *= 0.96;
+          if (t.alpha <= 0.01) {
+            trail.splice(i, 1);
+            continue;
+          }
+          ctx.fillStyle = `rgba(${pal.stars[t.colorIdx]}, ${t.alpha.toFixed(2)})`;
           ctx.beginPath();
-          ctx.arc(ff.x, ff.y, ff.r * 4.5, 0, Math.PI * 2);
+          ctx.arc(t.x, t.y, t.r, 0, Math.PI * 2);
           ctx.fill();
         }
 
         // 4. Zone bursts
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
         for (let i = bursts.length - 1; i >= 0; i--) {
           const b = bursts[i];
           b.wobble += 0.08;
@@ -1258,38 +2443,284 @@
           ctx.globalAlpha = 1;
         }
 
-        state.rafId = requestAnimationFrame(render);
+        // 5. Floating soft whisper labels
+        for (let i = whispers.length - 1; i >= 0; i--) {
+          const wh = whispers[i];
+          wh.y += wh.vy;
+          wh.alpha -= wh.decay;
+          if (wh.alpha <= 0) {
+            whispers.splice(i, 1);
+            continue;
+          }
+          ctx.save();
+          ctx.font = 'italic 600 18px "Cormorant Garamond", Georgia, serif';
+          ctx.fillStyle = wh.color;
+          ctx.globalAlpha = Math.max(0, wh.alpha);
+          ctx.shadowColor = "rgba(0, 0, 0, 0.7)";
+          ctx.shadowBlur = 10;
+          ctx.fillText(wh.text, wh.x, wh.y);
+          ctx.restore();
+        }
+
+        if (state.opened) {
+          state.rafId = requestAnimationFrame(render);
+        }
       }
 
       function revealExperience() {
+        if (state.opened) return;
         state.opened = true;
         curtain.classList.add("hidden");
         portraitWrap.classList.add("visible");
         nameOverlay.classList.add("visible");
-        runTypewriter();
+        populatePolaroidCrops();
+
+        if (!state.rafId) {
+          state.rafId = requestAnimationFrame(render);
+        }
+
+        enableGyroscope();
+        setTimeout(() => runTypewriter(QUOTES[0]), 320);
+        startQuoteRotation();
         startMusicWithFade();
-        playSoftChime(523.25, 0.05, 1.0);
+        playSoftChime(523.25, 0.05 * state.targetVolume, 1.0);
         setTimeout(() => {
           const rect = portraitWrap.getBoundingClientRect();
-          spawnZoneBurst(rect.left + rect.width * 0.5, rect.top + rect.height * 0.42, 16);
-        }, 250);
+          spawnZoneBurst(rect.left + rect.width * 0.5, rect.top + rect.height * 0.42, 16, false);
+        }, 320);
+        if (!state.hintShown) {
+          state.hintShown = true;
+          setTimeout(() => showToast("Tap kitties, moon & stars", 3200), 1900);
+        }
+      }
+
+      // ---------------- Dual-Format Poster PNG Export (Elliptical Feather + Fireflies) ----------------
+      async function exportPoster(isStory) {
+        exportPopover.classList.remove("open");
+        if (!portraitImg.complete || portraitImg.naturalWidth === 0) return;
+        try {
+          if (document.fonts && document.fonts.ready) {
+            await document.fonts.ready;
+          }
+        } catch (e) {}
+
+        const expW = isStory ? 1080 : 1600;
+        const expH = isStory ? 1920 : 1200;
+        const pal = getActivePalette();
+
+        const ec = document.createElement("canvas");
+        ec.width = expW;
+        ec.height = expH;
+        const eCtx = ec.getContext("2d");
+
+        const grad = eCtx.createRadialGradient(
+          expW * 0.5,
+          isStory ? expH * 0.40 : expH * 0.42,
+          80,
+          expW * 0.5,
+          expH * 0.5,
+          Math.max(expW, expH) * 0.72
+        );
+        grad.addColorStop(0, pal.bgInner);
+        grad.addColorStop(1, pal.bgOuter);
+        eCtx.fillStyle = grad;
+        eCtx.fillRect(0, 0, expW, expH);
+
+        // Twinkling sky stars
+        for (let i = 0; i < (isStory ? 115 : 90); i++) {
+          const sx = Math.random() * expW;
+          const sy = Math.random() * expH * 0.9;
+          const sr = 1 + Math.random() * 2.2;
+          const sa = 0.25 + Math.random() * 0.65;
+          eCtx.fillStyle = `rgba(${pal.stars[i % pal.stars.length]}, ${sa.toFixed(2)})`;
+          eCtx.beginPath();
+          eCtx.arc(sx, sy, sr, 0, Math.PI * 2);
+          eCtx.fill();
+        }
+
+        // Soft glowing fireflies
+        for (let i = 0; i < 16; i++) {
+          const fx = Math.random() * expW;
+          const fy = Math.random() * expH * 0.85;
+          const fr = 14 + Math.random() * 24;
+          const fg = eCtx.createRadialGradient(fx, fy, 0, fx, fy, fr);
+          fg.addColorStop(0, `rgba(${pal.fireflyInner}, 0.42)`);
+          fg.addColorStop(1, `rgba(${pal.fireflyOuter}, 0)`);
+          eCtx.fillStyle = fg;
+          eCtx.beginPath();
+          eCtx.arc(fx, fy, fr, 0, Math.PI * 2);
+          eCtx.fill();
+        }
+
+        // Glowing crescent moon (balanced margins on both 4:3 and 9:16)
+        const moonCanvas = document.createElement("canvas");
+        moonCanvas.width = 200;
+        moonCanvas.height = 200;
+        const mnCtx = moonCanvas.getContext("2d");
+        mnCtx.translate(100, 100);
+        mnCtx.rotate(-0.28);
+        mnCtx.shadowColor = pal.moonGlow;
+        mnCtx.shadowBlur = 32;
+        mnCtx.fillStyle = pal.moonFill;
+        mnCtx.beginPath();
+        mnCtx.arc(0, 0, 50, 0, Math.PI * 2);
+        mnCtx.fill();
+        mnCtx.shadowBlur = 0;
+        mnCtx.globalCompositeOperation = "destination-out";
+        mnCtx.beginPath();
+        mnCtx.arc(18, -9, 44, 0, Math.PI * 2);
+        mnCtx.fill();
+        eCtx.drawImage(moonCanvas, isStory ? expW - 255 : expW - 270, isStory ? 115 : 58);
+
+        // Soft halo behind portrait
+        const cy = isStory ? expH * 0.44 : expH * 0.43;
+        const halo = eCtx.createRadialGradient(expW * 0.5, cy, 50, expW * 0.5, cy, isStory ? 460 : 520);
+        halo.addColorStop(0, pal.haloInner);
+        halo.addColorStop(1, pal.haloOuter);
+        eCtx.fillStyle = halo;
+        eCtx.fillRect(0, 0, expW, expH);
+
+        // Portrait sizing
+        const iw = isStory ? expW * 0.94 : expW * 0.80;
+        const ih = iw * (portraitImg.naturalHeight / portraitImg.naturalWidth);
+        const ix = (expW - iw) * 0.5;
+        const iy = cy - ih * 0.52;
+
+        if (state.viewMode === "ascii") {
+          const cols = isStory ? 112 : 148;
+          const step = iw / cols;
+          const rows = Math.floor(ih / step);
+          const off = document.createElement("canvas");
+          off.width = cols;
+          off.height = rows;
+          const oCtx = off.getContext("2d");
+          oCtx.drawImage(portraitImg, 0, 0, cols, rows);
+          const data = oCtx.getImageData(0, 0, cols, rows).data;
+          const ramp = "·:-=+*#%@";
+          eCtx.font = `700 ${(step * 1.14).toFixed(1)}px "Consolas", "Courier New", monospace`;
+          eCtx.textAlign = "center";
+          eCtx.textBaseline = "middle";
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+              const idx = (r * cols + c) * 4;
+              const red = data[idx], grn = data[idx + 1], blu = data[idx + 2];
+              const lum = (0.299 * red + 0.587 * grn + 0.114 * blu) / 255;
+              if (lum < 0.042) continue;
+              const lr = Math.min(255, Math.round(Math.pow(red / 255, 0.72) * 255 * 1.14));
+              const lg = Math.min(255, Math.round(Math.pow(grn / 255, 0.72) * 255 * 1.12));
+              const lb = Math.min(255, Math.round(Math.pow(blu / 255, 0.72) * 255 * 1.16));
+              const bLum = (0.299 * lr + 0.587 * lg + 0.114 * lb) / 255;
+              eCtx.fillStyle = `rgb(${lr},${lg},${lb})`;
+              eCtx.fillText(
+                ramp[Math.floor(Math.min(1, bLum) * (ramp.length - 1))],
+                ix + (c + 0.5) * step,
+                iy + (r + 0.5) * step
+              );
+            }
+          }
+        } else {
+          // Exact ELLIPTICAL feathered radial mask matching the on-screen CSS!
+          const pCanvas = document.createElement("canvas");
+          pCanvas.width = Math.round(iw);
+          pCanvas.height = Math.round(ih);
+          const pCtx = pCanvas.getContext("2d");
+          pCtx.drawImage(portraitImg, 0, 0, pCanvas.width, pCanvas.height);
+
+          pCtx.save();
+          pCtx.globalCompositeOperation = "destination-in";
+          const ratioY = pCanvas.height / pCanvas.width;
+          pCtx.translate(pCanvas.width * 0.5, pCanvas.height * 0.5);
+          pCtx.scale(1, ratioY);
+          const rad = pCanvas.width * 0.49;
+          const maskGrad = pCtx.createRadialGradient(0, 0, rad * 0.52, 0, 0, rad);
+          maskGrad.addColorStop(0, "rgba(0,0,0,1)");
+          maskGrad.addColorStop(0.55, "rgba(0,0,0,1)");
+          maskGrad.addColorStop(0.82, "rgba(0,0,0,0.68)");
+          maskGrad.addColorStop(1, "rgba(0,0,0,0)");
+          pCtx.fillStyle = maskGrad;
+          pCtx.beginPath();
+          pCtx.arc(0, 0, rad * 1.08, 0, Math.PI * 2);
+          pCtx.fill();
+          pCtx.restore();
+
+          eCtx.drawImage(pCanvas, ix, iy, iw, ih);
+        }
+
+        // Signature & active poetic quote
+        const activeQuote = QUOTES[state.quoteIdx];
+        eCtx.save();
+        eCtx.textAlign = "center";
+        eCtx.font = `700 ${isStory ? 96 : 88}px "Dancing Script", Georgia, cursive`;
+        eCtx.fillStyle = "#ffd6ea";
+        eCtx.shadowColor = "rgba(255, 160, 210, 0.55)";
+        eCtx.shadowBlur = 22;
+        eCtx.fillText("Anika ♡", expW * 0.5, isStory ? expH - 430 : expH - 135);
+        eCtx.restore();
+
+        eCtx.textAlign = "center";
+        eCtx.font = 'italic 500 34px "Cormorant Garamond", Georgia, serif';
+        eCtx.fillStyle = "rgba(255, 236, 246, 0.88)";
+        if (isStory) {
+          const words = activeQuote.split(" ");
+          const lines = [];
+          let line = "";
+          for (let i = 0; i < words.length; i++) {
+            const test = line ? line + " " + words[i] : words[i];
+            if (eCtx.measureText(test).width > expW - 160 && line) {
+              lines.push(line);
+              line = words[i];
+            } else {
+              line = test;
+            }
+          }
+          if (line) lines.push(line);
+          lines.forEach((ln, idx) => {
+            eCtx.fillText(ln, expW * 0.5, expH - 355 + idx * 46);
+          });
+        } else {
+          eCtx.fillText(activeQuote, expW * 0.5, expH - 76);
+        }
+
+        try {
+          const link = document.createElement("a");
+          const suffix = isStory ? "story-9x16" : "desktop-4x3";
+          const modeTag = state.viewMode === "ascii" ? "ascii" : "poster";
+          link.download = `anika-${modeTag}-${suffix}.png`;
+          link.href = ec.toDataURL("image/png");
+          link.click();
+          showToast(isStory ? "Saved 9:16 Story PNG!" : "Saved 4:3 Poster PNG!");
+        } catch (err) {
+          showToast("Could not export PNG.");
+        }
       }
 
       // ---------------- Init ----------------
       resizeCanvas();
       updateMusicUI();
-      state.rafId = requestAnimationFrame(render);
 
       // ---------------- Events ----------------
       openBtn.addEventListener("click", revealExperience);
+      zenToggleBtn.addEventListener("click", () => toggleZenMode());
+
+      dedicationEl.addEventListener("click", () => nextQuote(true));
+
+      moonEl.addEventListener("click", triggerMoonShower);
+      moonEl.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          triggerMoonShower();
+        }
+      });
 
       vinylBtn.addEventListener("click", toggleMusic);
       musicLabel.addEventListener("click", toggleMusic);
 
       volSlider.addEventListener("input", (e) => {
-        state.targetVolume = parseFloat(e.target.value) || 0;
+        state.targetVolume = parseFloat(e.target.value);
+        if (Number.isNaN(state.targetVolume)) state.targetVolume = 0;
         clearInterval(fadeTimer);
         bgMusic.volume = state.targetVolume;
+        updateMusicUI();
       });
 
       window.addEventListener("pointermove", (e) => {
@@ -1301,31 +2732,67 @@
 
       canvas.addEventListener("pointermove", (e) => {
         const rect = canvas.getBoundingClientRect();
-        mouse.x = e.clientX - rect.left;
-        mouse.y = e.clientY - rect.top;
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        mouse.x = x;
+        mouse.y = y;
         mouse.active = true;
+
+        if (!reducedMotion && state.opened) {
+          const now = performance.now();
+          if (now - lastTrailTime > 24 && trail.length < 38) {
+            lastTrailTime = now;
+            trail.push({
+              x: x + (Math.random() - 0.5) * 6,
+              y: y + (Math.random() - 0.5) * 6,
+              r: 1.4 + Math.random() * 1.8,
+              alpha: 0.72,
+              colorIdx: Math.floor(Math.random() * 4)
+            });
+          }
+          const pRect = portraitWrap.getBoundingClientRect();
+          const insidePortrait =
+            x >= pRect.left && x <= pRect.right && y >= pRect.top && y <= pRect.bottom;
+          if (!insidePortrait) {
+            tryConstellationLink(x, y);
+          } else {
+            lastConstNode = null;
+          }
+        }
       });
 
       canvas.addEventListener("pointerdown", (e) => {
+        exportPopover.classList.remove("open");
         const rect = canvas.getBoundingClientRect();
         const x = e.clientX - rect.left;
         const y = e.clientY - rect.top;
         mouse.x = x;
         mouse.y = y;
         mouse.active = true;
-        spawnZoneBurst(x, y, 12);
+
+        const pRect = portraitWrap.getBoundingClientRect();
+        const insidePortrait =
+          x >= pRect.left && x <= pRect.right && y >= pRect.top && y <= pRect.bottom;
+
+        if (!insidePortrait) {
+          tryConstellationLink(x, y);
+        }
+
+        spawnZoneBurst(x, y, 12, true);
       });
 
       canvas.addEventListener("pointerleave", () => {
         mouse.active = false;
+        lastConstNode = null;
         state.targetTiltX = 0;
         state.targetTiltY = 0;
       });
 
       modeBtn.addEventListener("click", () => {
+        exportPopover.classList.remove("open");
         const nextIdx = (VIEW_MODES.indexOf(state.viewMode) + 1) % VIEW_MODES.length;
         state.viewMode = VIEW_MODES[nextIdx];
-        modeBtn.textContent = VIEW_LABELS[state.viewMode];
+        setBtnLabels(modeBtn, VIEW_LABELS[state.viewMode]);
 
         if (state.viewMode === "ascii") {
           portraitFrame.classList.add("hidden");
@@ -1337,85 +2804,97 @@
       });
 
       bgBtn.addEventListener("click", () => {
+        exportPopover.classList.remove("open");
         state.bgIdx = (state.bgIdx + 1) % BG_MODES.length;
         const bg = BG_MODES[state.bgIdx];
         stage.classList.toggle("bg-rose", bg === "rose");
         stage.classList.toggle("bg-midnight", bg === "midnight");
-        bgBtn.textContent = BG_LABELS[bg];
+        if (themeColorMeta) themeColorMeta.setAttribute("content", THEME_PALETTES[bg].themeColor);
+        setBtnLabels(bgBtn, BG_LABELS[bg]);
+      });
+
+      memBtn.addEventListener("click", () => {
+        exportPopover.classList.remove("open");
+        populatePolaroidCrops();
+        memBackdrop.classList.add("open");
+        playSoftChime(587.33, 0.04 * state.targetVolume, 0.8);
+      });
+
+      memClose.addEventListener("click", () => memBackdrop.classList.remove("open"));
+      memBackdrop.addEventListener("click", (e) => {
+        if (e.target === memBackdrop) memBackdrop.classList.remove("open");
+      });
+
+      polaroidCards.forEach((card) => {
+        card.addEventListener("click", () => {
+          card.classList.toggle("flipped");
+          if (!isAnyAudioPlaying()) playSoftChime(739.99, 0.028 * state.targetVolume, 0.45);
+        });
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            card.classList.toggle("flipped");
+          }
+        });
       });
 
       replayBtn.addEventListener("click", () => {
-        runTypewriter();
+        exportPopover.classList.remove("open");
+        runTypewriter(QUOTES[state.quoteIdx]);
         if (state.viewMode === "ascii") {
           buildAsciiParticles(true);
         } else {
           const rect = portraitWrap.getBoundingClientRect();
-          spawnZoneBurst(rect.left + rect.width * 0.5, rect.top + rect.height * 0.45, 16);
+          spawnZoneBurst(rect.left + rect.width * 0.5, rect.top + rect.height * 0.45, 16, false);
         }
       });
 
       noteBtn.addEventListener("click", () => {
+        exportPopover.classList.remove("open");
         noteBackdrop.classList.add("open");
-        playSoftChime(659.25, 0.04, 0.8);
+        playSoftChime(659.25, 0.04 * state.targetVolume, 0.8);
       });
 
-      noteClose.addEventListener("click", () => {
-        noteBackdrop.classList.remove("open");
-      });
-
+      noteClose.addEventListener("click", () => noteBackdrop.classList.remove("open"));
       noteBackdrop.addEventListener("click", (e) => {
         if (e.target === noteBackdrop) noteBackdrop.classList.remove("open");
       });
 
-      window.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") noteBackdrop.classList.remove("open");
+      noteCopyBtn.addEventListener("click", async () => {
+        const quote = noteQuote.textContent.trim();
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(quote);
+          } else {
+            const ta = document.createElement("textarea");
+            ta.value = quote;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+          }
+          showToast("Quote copied ♡");
+        } catch (err) {
+          showToast("Could not copy quote");
+        }
       });
 
-      saveBtn.addEventListener("click", () => {
-        if (!portraitImg.complete || portraitImg.naturalWidth === 0) return;
-        const expW = 1600;
-        const expH = 1200;
-        const ec = document.createElement("canvas");
-        ec.width = expW;
-        ec.height = expH;
-        const eCtx = ec.getContext("2d");
+      saveBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        exportPopover.classList.toggle("open");
+      });
 
-        const grad = eCtx.createRadialGradient(expW * 0.5, expH * 0.42, 80, expW * 0.5, expH * 0.5, expW * 0.72);
-        const bg = BG_MODES[state.bgIdx];
-        if (bg === "rose") {
-          grad.addColorStop(0, "#44203b");
-          grad.addColorStop(1, "#0a050d");
-        } else if (bg === "midnight") {
-          grad.addColorStop(0, "#14172b");
-          grad.addColorStop(1, "#000000");
-        } else {
-          grad.addColorStop(0, "#2c1a3d");
-          grad.addColorStop(1, "#07040d");
-        }
-        eCtx.fillStyle = grad;
-        eCtx.fillRect(0, 0, expW, expH);
+      exportDeskBtn.addEventListener("click", () => exportPoster(false));
+      exportStoryBtn.addEventListener("click", () => exportPoster(true));
 
-        const iw = expW * 0.82;
-        const ih = iw * (portraitImg.naturalHeight / portraitImg.naturalWidth);
-        eCtx.drawImage(portraitImg, (expW - iw) * 0.5, (expH - ih) * 0.34, iw, ih);
-
-        eCtx.textAlign = "center";
-        eCtx.font = '700 84px "Dancing Script", Georgia, cursive';
-        eCtx.fillStyle = "#ffd6ea";
-        eCtx.fillText("Anika ♡", expW * 0.5, expH - 135);
-
-        eCtx.font = '400 28px "Inter", sans-serif';
-        eCtx.fillStyle = "rgba(255, 236, 246, 0.8)";
-        eCtx.fillText(DEDICATION_TEXT, expW * 0.5, expH - 80);
-
-        try {
-          const link = document.createElement("a");
-          link.download = "anika-snow-and-shadow.png";
-          link.href = ec.toDataURL("image/png");
-          link.click();
-          showToast("Saved PNG wallpaper!");
-        } catch (err) {
-          showToast("Could not export PNG.");
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          noteBackdrop.classList.remove("open");
+          memBackdrop.classList.remove("open");
+          exportPopover.classList.remove("open");
+          if (state.zenMode) toggleZenMode(false);
+        } else if ((e.key === "h" || e.key === "H") && state.opened && !noteBackdrop.classList.contains("open") && !memBackdrop.classList.contains("open")) {
+          toggleZenMode();
         }
       });
 
@@ -1426,6 +2905,5 @@
       });
     })();
   </script>
-
 </body>
 </html>
