@@ -1524,6 +1524,7 @@
       // Audio / Analyser refs
       let audioCtx = null;
       let analyser = null;
+      let gainNode = null;
       let freqData = null;
       let mediaSrcConnected = false;
 
@@ -1703,14 +1704,19 @@
           const ac = ensureAudioCtx();
           if (!ac) return;
           const srcNode = ac.createMediaElementSource(bgMusic);
+          gainNode = ac.createGain();
+          gainNode.gain.setValueAtTime(0, ac.currentTime);
           analyser = ac.createAnalyser();
           analyser.fftSize = 64;
           analyser.smoothingTimeConstant = 0.82;
-          srcNode.connect(analyser);
+          srcNode.connect(gainNode);
+          gainNode.connect(analyser);
           analyser.connect(ac.destination);
+          bgMusic.volume = 1;
           freqData = new Uint8Array(analyser.frequencyBinCount);
           mediaSrcConnected = true;
         } catch (e) {
+          gainNode = null;
           // Safe fallback to gentle pulse
         }
       }
@@ -1798,18 +1804,37 @@
         }
       }
 
+      function cancelFade() {
+        if (fadeTimer !== null) {
+          cancelAnimationFrame(fadeTimer);
+          fadeTimer = null;
+        }
+      }
+
       function fadeMusicTo(target, ms = 2200) {
-        clearInterval(fadeTimer);
+        cancelFade();
+        const clamped = Math.max(0, Math.min(1, target));
+        if (gainNode && audioCtx) {
+          bgMusic.volume = 1;
+          const now = audioCtx.currentTime;
+          gainNode.gain.cancelScheduledValues(now);
+          gainNode.gain.setValueAtTime(gainNode.gain.value, now);
+          gainNode.gain.linearRampToValueAtTime(clamped, now + ms / 1000);
+          return;
+        }
+        // Smooth rAF fallback for local file:// playback
         const startVol = bgMusic.volume;
-        const steps = 28;
-        const stepMs = ms / steps;
-        let i = 0;
-        fadeTimer = setInterval(() => {
-          i++;
-          const t = i / steps;
-          bgMusic.volume = Math.max(0, Math.min(1, startVol + (target - startVol) * t));
-          if (i >= steps) clearInterval(fadeTimer);
-        }, stepMs);
+        const startTime = performance.now();
+        const step = (ts) => {
+          const t = Math.min(1, (ts - startTime) / ms);
+          bgMusic.volume = Math.max(0, Math.min(1, startVol + (clamped - startVol) * t));
+          if (t < 1) {
+            fadeTimer = requestAnimationFrame(step);
+          } else {
+            fadeTimer = null;
+          }
+        };
+        fadeTimer = requestAnimationFrame(step);
       }
 
       function startMusicWithFade() {
@@ -1819,7 +1844,15 @@
         }
         setupAudioAnalyser();
         state.musicWanted = true;
-        bgMusic.volume = 0;
+        cancelFade();
+        if (gainNode && audioCtx) {
+          const now = audioCtx.currentTime;
+          bgMusic.volume = 1;
+          gainNode.gain.cancelScheduledValues(now);
+          gainNode.gain.setValueAtTime(0, now);
+        } else {
+          bgMusic.volume = 0;
+        }
         const p = bgMusic.play();
         if (p && typeof p.then === "function") {
           p.then(() => {
@@ -1846,7 +1879,10 @@
         }
         if (state.musicPlaying) {
           state.musicWanted = false;
-          clearInterval(fadeTimer);
+          cancelFade();
+          if (gainNode && audioCtx) {
+            gainNode.gain.cancelScheduledValues(audioCtx.currentTime);
+          }
           bgMusic.pause();
         } else {
           startMusicWithFade();
@@ -2473,7 +2509,6 @@
         curtain.classList.add("hidden");
         portraitWrap.classList.add("visible");
         nameOverlay.classList.add("visible");
-        populatePolaroidCrops();
 
         if (!state.rafId) {
           state.rafId = requestAnimationFrame(render);
@@ -2483,7 +2518,9 @@
         setTimeout(() => runTypewriter(QUOTES[0]), 320);
         startQuoteRotation();
         startMusicWithFade();
-        playSoftChime(523.25, 0.05 * state.targetVolume, 1.0);
+        if (state.musicMissing) {
+          playSoftChime(523.25, 0.05 * state.targetVolume, 1.0);
+        }
         setTimeout(() => {
           const rect = portraitWrap.getBoundingClientRect();
           spawnZoneBurst(rect.left + rect.width * 0.5, rect.top + rect.height * 0.42, 16, false);
@@ -2718,8 +2755,15 @@
       volSlider.addEventListener("input", (e) => {
         state.targetVolume = parseFloat(e.target.value);
         if (Number.isNaN(state.targetVolume)) state.targetVolume = 0;
-        clearInterval(fadeTimer);
-        bgMusic.volume = state.targetVolume;
+        cancelFade();
+        if (gainNode && audioCtx) {
+          bgMusic.volume = 1;
+          const now = audioCtx.currentTime;
+          gainNode.gain.cancelScheduledValues(now);
+          gainNode.gain.setTargetAtTime(state.targetVolume, now, 0.02);
+        } else {
+          bgMusic.volume = state.targetVolume;
+        }
         updateMusicUI();
       });
 
