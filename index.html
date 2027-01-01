@@ -194,8 +194,8 @@
         radial-gradient(circle at 22% 28%, rgba(168, 92, 168, 0.24) 0%, transparent 48%),
         radial-gradient(circle at 78% 74%, rgba(92, 134, 212, 0.2) 0%, transparent 50%),
         radial-gradient(circle at 50% 46%, rgba(44, 24, 66, 0.96) 0%, rgba(7, 4, 14, 0.99) 72%);
-      will-change: opacity, transform;
-      transition: opacity 0.58s cubic-bezier(0.22, 1, 0.36, 1), transform 0.58s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.58s ease;
+      will-change: opacity;
+      transition: opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.52s ease;
       padding: 24px;
       text-align: center;
       overflow: hidden;
@@ -203,7 +203,6 @@
 
     .curtain.hidden {
       opacity: 0;
-      transform: scale(1.03);
       visibility: hidden;
       pointer-events: none;
     }
@@ -1666,10 +1665,10 @@
       animation: sealExpandBurst 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    /* 3-Beat Cinematic Grand Reveal on portrait (GPU-only, zero blur stutter!) */
+    /* Smooth single-pass reveal on portrait (tilt lives on inner #portraitFrame) */
     .portrait-wrap {
       will-change: opacity, transform;
-      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.68s ease-out, transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .rim-sweep {
       position: absolute;
@@ -1769,12 +1768,19 @@
       border-radius: 26px 26px 0 0;
       background: linear-gradient(165deg, rgba(38, 22, 56, 0.96), rgba(14, 9, 24, 0.98));
       border-top: 1px solid rgba(255, 206, 236, 0.3);
-      box-shadow: 0 -22px 60px rgba(0, 0, 0, 0.65);
-      transform: translateY(104%);
-      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: none;
+      transform: translateY(112%);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease, visibility 0.32s ease;
     }
     .bottom-sheet.open {
       transform: translateY(0);
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      box-shadow: 0 -22px 60px rgba(0, 0, 0, 0.65);
     }
     .sheet-handle {
       width: 40px;
@@ -1783,14 +1789,59 @@
       background: rgba(255, 224, 242, 0.34);
       margin: 0 auto 14px;
     }
+    .sheet-header {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
     .sheet-title {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.2rem;
+      font-size: 1.22rem;
       font-weight: 600;
       color: #ffe2f2;
       text-align: center;
-      margin-bottom: 12px;
       letter-spacing: 0.04em;
+    }
+    .sheet-close-btn {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 206, 236, 0.28);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffe8f4;
+      font-size: 1.15rem;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .sheet-close-btn:active {
+      background: rgba(255, 174, 218, 0.24);
+    }
+    .sheet-back-btn {
+      width: 100%;
+      min-height: 44px;
+      margin-top: 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 206, 236, 0.26);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff2f8;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.14s ease;
+    }
+    .sheet-back-btn:active {
+      transform: scale(0.98);
+      background: rgba(255, 174, 218, 0.22);
     }
     .sheet-grid {
       display: grid;
@@ -1962,7 +2013,7 @@
 
     <div id="portraitWrap" class="portrait-wrap">
       <div id="portraitHalo" class="portrait-halo"></div>
-      <div id="portraitFrame" class="portrait-frame">
+      <div id="portraitFrame" class="portrait-frame" style="transform-style:preserve-3d;">
         <div class="rim-sweep" aria-hidden="true"></div>
         <img
           id="portraitImg"
@@ -2020,7 +2071,10 @@
     <div id="sheetBackdrop" class="sheet-backdrop" aria-hidden="true"></div>
     <div id="bottomSheet" class="bottom-sheet" role="dialog" aria-modal="true" aria-label="More controls">
       <div class="sheet-handle" aria-hidden="true"></div>
-      <div class="sheet-title">Studio Controls</div>
+      <div class="sheet-header">
+        <div class="sheet-title">Studio Controls</div>
+        <button id="sheetCloseBtn" class="sheet-close-btn" type="button" aria-label="Close menu">&times;</button>
+      </div>
       <div class="sheet-grid">
         <button id="sheetThemeBtn" class="sheet-item" type="button">
           <span class="sheet-item-top"><span>&#127769; Theme</span><span id="sheetThemeVal" class="sheet-pill">Twilight</span></span>
@@ -2047,6 +2101,7 @@
           <span class="sheet-sub">Keys &amp; touch tips</span>
         </button>
       </div>
+      <button id="sheetBackBtn" class="sheet-back-btn" type="button">Done</button>
     </div>
   </div>
 
@@ -2227,6 +2282,8 @@
       const sheetReplayBtn = document.getElementById("sheetReplayBtn");
       const sheetSaveBtn = document.getElementById("sheetSaveBtn");
       const sheetHelpBtn = document.getElementById("sheetHelpBtn");
+      const sheetCloseBtn = document.getElementById("sheetCloseBtn");
+      const sheetBackBtn = document.getElementById("sheetBackBtn");
       const sheetThemeVal = document.getElementById("sheetThemeVal");
       const sheetMoodVal = document.getElementById("sheetMoodVal");
       const sheetAmbVal = document.getElementById("sheetAmbVal");
@@ -2257,11 +2314,16 @@
         bottomSheet.classList.remove("open");
         sheetBackdrop.classList.remove("open");
         moreBtn.setAttribute("aria-expanded", "false");
+        if (sheetHistoryPushed) {
+          sheetHistoryPushed = false;
+          try { history.back(); } catch (e) {}
+        }
         if (lastSheetFocus && typeof lastSheetFocus.focus === "function") {
           lastSheetFocus.focus();
           lastSheetFocus = null;
         }
       }
+      let sheetHistoryPushed = false;
       function openBottomSheet() {
         exportPopover.classList.remove("open");
         lastSheetFocus = document.activeElement;
@@ -2271,8 +2333,29 @@
         moreBtn.setAttribute("aria-expanded", "true");
         const firstItem = bottomSheet.querySelector(".sheet-item");
         if (firstItem) firstItem.focus();
+        if (!sheetHistoryPushed) {
+          try {
+            history.pushState({ anikaSheet: true }, "");
+            sheetHistoryPushed = true;
+          } catch (e) {}
+        }
         haptic(8);
       }
+
+      window.addEventListener("popstate", () => {
+        sheetHistoryPushed = false;
+        if (bottomSheet.classList.contains("open")) {
+          closeBottomSheet();
+        } else if (noteBackdrop.classList.contains("open")) {
+          closeModal(noteBackdrop);
+        } else if (memBackdrop.classList.contains("open")) {
+          closeModal(memBackdrop);
+        } else if (helpBackdrop.classList.contains("open")) {
+          closeModal(helpBackdrop);
+        } else if (exportPopover.classList.contains("open")) {
+          exportPopover.classList.remove("open");
+        }
+      });
 
       function showHotspotHintsOnce() {
         const pRect = portraitWrap.getBoundingClientRect();
@@ -2413,6 +2496,7 @@
         lastHaloTransform: "",
         lastHaloOpacity: "",
         tabHidden: false,
+        tiltEnabled: false,
         exportScale: 1,
         ambienceOn: false,
         moodIdx: 0,
@@ -3268,10 +3352,10 @@
         if (!portraitImg.complete || portraitImg.naturalWidth === 0) return;
 
         // Measure untilted portrait geometry so ASCII aligns cleanly with 3D parallax
-        const prevTransform = portraitWrap.style.transform;
-        portraitWrap.style.transform = "none";
+        const prevTransform = portraitFrame.style.transform;
+        portraitFrame.style.transform = "none";
         const rect = portraitWrap.getBoundingClientRect();
-        portraitWrap.style.transform = prevTransform;
+        portraitFrame.style.transform = prevTransform;
 
         const drawW = Math.max(240, rect.width);
         const drawH = Math.max(180, rect.height);
@@ -3404,10 +3488,12 @@
           state.tiltX += (state.targetTiltX - state.tiltX) * 0.08;
           state.tiltY += (state.targetTiltY - state.tiltY) * 0.08;
           if (state.opened) {
-            const nextTilt = `rotateX(${state.tiltY.toFixed(2)}deg) rotateY(${state.tiltX.toFixed(2)}deg) scale(1)`;
-            if (nextTilt !== state.lastTiltTransform) {
-              portraitWrap.style.transform = nextTilt;
-              state.lastTiltTransform = nextTilt;
+            if (state.tiltEnabled) {
+              const nextTilt = `rotateX(${state.tiltY.toFixed(2)}deg) rotateY(${state.tiltX.toFixed(2)}deg)`;
+              if (nextTilt !== state.lastTiltTransform) {
+                portraitFrame.style.transform = nextTilt;
+                state.lastTiltTransform = nextTilt;
+              }
             }
             const haloScale = 1 + 0.045 * Math.sin(now * 0.0014) + beat * 0.14;
             const haloOpacity = Math.min(1, 0.78 + beat * 0.34);
@@ -3713,30 +3799,31 @@
         state.opened = true;
         haptic(14);
 
-        // Beat 1 (0ms): Paint stage + portrait + ambient bleed IMMEDIATELY underneath the curtain
-        // so lifting the curtain reveals a fully-rendered frame (ZERO black flash!)
-        ambientBleed.classList.add("visible");
-        portraitWrap.classList.add("visible");
-        if (!state.rafId) {
-          state.rafId = requestAnimationFrame(render);
-        }
-        curtain.classList.add("bursting");
+        // Beat 1 (0ms): Immediately stop curtain canvas & show stage underneath (ZERO double-canvas contention!)
         if (state.curtainRafId) {
           cancelAnimationFrame(state.curtainRafId);
           state.curtainRafId = null;
         }
-        startMusicWithFade();
-        if (state.musicMissing) {
-          playSoftChime(523.25, 0.05 * state.targetVolume, 1.0);
-        }
-        enableGyroscope();
+        ambientBleed.classList.add("visible");
+        portraitWrap.classList.add("visible");
+        curtain.classList.add("hidden");
 
-        // Beat 2 (90ms): Smoothly cross-fade curtain away over the already-painted stage
+        // Start audio gracefully on the next frame so visual fade hits 60fps instantly
         requestAnimationFrame(() => {
-          setTimeout(() => {
-            curtain.classList.add("hidden");
-          }, 80);
+          if (!state.rafId) {
+            state.rafId = requestAnimationFrame(render);
+          }
+          startMusicWithFade();
+          if (state.musicMissing) {
+            playSoftChime(523.25, 0.05 * state.targetVolume, 1.0);
+          }
+          enableGyroscope();
         });
+
+        // Enable live 3D tilt ONLY after reveal transition completes (zero jitter/fighting!)
+        setTimeout(() => {
+          state.tiltEnabled = true;
+        }, 980);
 
         // Beat 3 (300ms): Glide in Anika ♥ + quote & gentle particle burst
         setTimeout(() => {
@@ -4365,6 +4452,20 @@
         else openBottomSheet();
       });
       sheetBackdrop.addEventListener("click", closeBottomSheet);
+      sheetCloseBtn.addEventListener("click", () => { haptic(8); closeBottomSheet(); });
+      sheetBackBtn.addEventListener("click", () => { haptic(8); closeBottomSheet(); });
+
+      // Natural swipe-down gesture to close the mobile Bottom Sheet
+      let sheetTouchStartY = null;
+      bottomSheet.addEventListener("touchstart", (e) => {
+        if (e.touches && e.touches.length === 1) sheetTouchStartY = e.touches[0].clientY;
+      }, { passive: true });
+      bottomSheet.addEventListener("touchend", (e) => {
+        if (sheetTouchStartY === null || !e.changedTouches || !e.changedTouches.length) return;
+        const dy = e.changedTouches[0].clientY - sheetTouchStartY;
+        sheetTouchStartY = null;
+        if (dy > 52) { haptic(8); closeBottomSheet(); }
+      }, { passive: true });
       sheetThemeBtn.addEventListener("click", () => { haptic(8); bgBtn.click(); syncBottomSheetUI(); });
       sheetMoodBtn.addEventListener("click", () => { haptic(8); moodBtn.click(); syncBottomSheetUI(); });
       sheetAmbBtn.addEventListener("click", () => { haptic(8); ambBtn.click(); syncBottomSheetUI(); });
